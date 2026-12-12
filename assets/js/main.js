@@ -1,0 +1,260 @@
+/* Yiyi Wang — shd101wyy.github.io
+   No dependencies. Everything here is progressive enhancement:
+   the page reads fine with JavaScript switched off. */
+(function () {
+  'use strict';
+
+  var html = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LANG_KEY = 'lang';
+
+  function currentLang() {
+    return html.classList.contains('zh') ? 'zh' : 'en';
+  }
+
+  /* ---------- language ----------
+     Both languages are in the markup; `html.zh` chooses one (see style.css). */
+  function applyLang(lang, persist) {
+    var zh = lang === 'zh';
+    html.classList.toggle('zh', zh);
+    html.lang = zh ? 'zh-CN' : 'en';
+    document.title = zh ? html.dataset.titleZh : html.dataset.titleEn;
+
+    document.querySelectorAll('[data-lang]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+    });
+
+    // Attributes with their own translation: data-i18n-attr="alt" data-en="…" data-zh="…"
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+      var value = el.dataset[zh ? 'zh' : 'en'];
+      if (value != null) el.setAttribute(el.dataset.i18nAttr, value);
+    });
+
+    if (persist) {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* private mode */ }
+    }
+  }
+
+  document.querySelectorAll('[data-lang]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      applyLang(button.dataset.lang, true);
+    });
+  });
+  // the inline <head> script already picked the language; bring title and ARIA in line
+  applyLang(currentLang(), false);
+
+  /* ---------- mobile navigation ---------- */
+  var navToggle = document.querySelector('.nav-toggle');
+
+  function closeNav() {
+    html.classList.remove('nav-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  navToggle.addEventListener('click', function () {
+    var open = html.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('.site-nav a').forEach(function (link) {
+    link.addEventListener('click', closeNav);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeNav();
+  });
+  document.addEventListener('click', function (event) {
+    if (html.classList.contains('nav-open') && !event.target.closest('.site-header')) closeNav();
+  });
+  var desktop = window.matchMedia('(min-width: 760px)');
+  if (desktop.addEventListener) desktop.addEventListener('change', closeNav);
+  else if (desktop.addListener) desktop.addListener(closeNav); // Safari < 14
+
+  /* ---------- header background once the page scrolls ---------- */
+  function onScroll() {
+    html.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- reveal sections as they enter the viewport ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* ---------- pointer spotlight on the project cards ---------- */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion) {
+    document.querySelectorAll('.project').forEach(function (card) {
+      card.addEventListener('pointermove', function (event) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (event.clientY - rect.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- copy the install command ---------- */
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (e) { /* nothing more to try */ }
+    document.body.removeChild(area);
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    var resetTimer;
+    button.addEventListener('click', function () {
+      var text = button.dataset.copy;
+      var settled = false;
+      var done = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(watchdog);
+        button.classList.add('is-done');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { button.classList.remove('is-done'); }, 1800);
+      };
+      // Some embedded browsers neither resolve nor reject writeText (a permission
+      // prompt that nobody answers). Don't leave the click without a result.
+      var watchdog = setTimeout(function () { fallbackCopy(text); done(); }, 1000);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    });
+  });
+
+  /* ---------- hint that a code window or command scrolls sideways ----------
+     Adds a right-edge fade (CSS) while there is more content to the right. */
+  document.querySelectorAll('.window-body, .install-cmd').forEach(function (body) {
+    var update = function () {
+      body.classList.toggle('can-scroll', body.scrollWidth - body.scrollLeft - body.clientWidth > 2);
+    };
+    body.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+    update();
+  });
+
+  /* ---------- the mascot ----------
+     Looks at the pointer where there is one, glances around otherwise, and
+     hops when poked. Purely decorative: .hero-art is aria-hidden. */
+  var art = document.querySelector('.hero-art');
+  if (art && !reduceMotion) {
+    var happyTimer;
+    art.addEventListener('click', function () {
+      art.classList.remove('is-happy');
+      void art.offsetWidth; // restart the hop on a rapid second poke
+      art.classList.add('is-happy');
+      clearTimeout(happyTimer);
+      happyTimer = setTimeout(function () { art.classList.remove('is-happy'); }, 1000);
+    });
+
+    var setLook = function (x, y) {
+      art.style.setProperty('--lx', x.toFixed(2) + 'px');
+      art.style.setProperty('--ly', y.toFixed(2) + 'px');
+    };
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var frame = 0;
+      var lastEvent = null;
+      var follow = function () {
+        frame = 0;
+        var rect = art.getBoundingClientRect();
+        var dx = lastEvent.clientX - (rect.left + rect.width / 2);
+        var dy = lastEvent.clientY - (rect.top + rect.height / 2);
+        // full deflection once the pointer is about a quarter-screen away
+        var reach = Math.max(1, Math.hypot(window.innerWidth, window.innerHeight) / 4);
+        var strength = Math.min(1, Math.hypot(dx, dy) / reach);
+        var angle = Math.atan2(dy, dx);
+        setLook(Math.cos(angle) * 3 * strength, Math.sin(angle) * 3 * strength);
+      };
+      document.addEventListener('pointermove', function (event) {
+        lastEvent = event;
+        if (!frame) frame = requestAnimationFrame(follow);
+      }, { passive: true });
+    } else {
+      // no pointer to follow: glance somewhere new every few seconds
+      var glance = function () {
+        var angle = Math.random() * Math.PI * 2;
+        var distance = 1.6 + Math.random() * 1.6;
+        setLook(Math.cos(angle) * distance, Math.sin(angle) * distance);
+        setTimeout(function () { setLook(0, 0); }, 700 + Math.random() * 600);
+        setTimeout(glance, 2600 + Math.random() * 3200);
+      };
+      setTimeout(glance, 1800);
+    }
+  }
+
+  /* ---------- live GitHub star counts ----------
+     The markup carries today's numbers as a fallback, so nothing breaks
+     when the API is unreachable or rate-limited. */
+  function formatCount(n) {
+    if (n >= 1e6) return (Math.round(n / 1e5) / 10) + 'M';
+    if (n >= 1000) return (Math.round(n / 100) / 10) + 'k';
+    return String(n);
+  }
+
+  function loadStars() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-stars]'));
+    if (!els.length || !window.fetch) return;
+
+    var cache = {};
+    try { cache = JSON.parse(sessionStorage.getItem('gh-stars') || '{}') || {}; } catch (e) { cache = {}; }
+
+    var repos = els.map(function (el) { return el.dataset.stars; }).filter(function (repo, i, all) {
+      return all.indexOf(repo) === i && !(repo in cache);
+    });
+
+    var render = function () {
+      els.forEach(function (el) {
+        var count = cache[el.dataset.stars];
+        if (typeof count !== 'number') return;
+        if (el.hidden) el.hidden = count === 0; // started hidden: only show once it has stars
+        // a chip is an icon followed by the number, so the number is its last child
+        (el.lastElementChild || el).textContent = formatCount(count);
+      });
+    };
+
+    var controller = new AbortController();
+    setTimeout(function () { controller.abort(); }, 6000);
+
+    Promise.all(repos.map(function (repo) {
+      return fetch('https://api.github.com/repos/' + repo, {
+        headers: { Accept: 'application/vnd.github+json' },
+        signal: controller.signal
+      }).then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      }).then(function (data) {
+        cache[repo] = data.stargazers_count;
+      }).catch(function () { /* keep the fallback number */ });
+    })).then(function () {
+      try { sessionStorage.setItem('gh-stars', JSON.stringify(cache)); } catch (e) { /* ignore */ }
+      render();
+    });
+
+    render();
+  }
+
+  if (document.readyState === 'complete') {
+    loadStars();
+  } else {
+    window.addEventListener('load', loadStars, { once: true });
+  }
+})();

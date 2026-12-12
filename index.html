@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en" data-title-en="Yiyi Wang — Yo and Markdown Preview Enhanced" data-title-zh="Yiyi Wang — Yo 与 Markdown Preview Enhanced">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yiyi Wang — Yo and Markdown Preview Enhanced</title>
+  <meta name="description" data-i18n-attr="content" data-en="Yiyi Wang is the creator of Yo, a compiled systems language for a loop with no person in it: written by models, checked by the compiler, auditable by people. Also the maintainer of Markdown Preview Enhanced for VS Code." data-zh="Yiyi Wang：Yo 编程语言作者（模型来写，编译器来查，人可审计），Markdown Preview Enhanced 维护者。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090a08">
+  <link rel="canonical" href="https://shd101wyy.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yiyi Wang">
+  <meta property="og:title" content="Yiyi Wang — Yo and Markdown Preview Enhanced">
+  <meta property="og:description" content="Creator of Yo, a compiled systems language for a loop with no person in it: written by models, checked by the compiler, auditable by people. Maintainer of Markdown Preview Enhanced for VS Code.">
+  <meta property="og:url" content="https://shd101wyy.github.io/">
+  <meta property="og:image" content="https://shd101wyy.github.io/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yiyi Wang — Yo and Markdown Preview Enhanced">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yiyi Wang — Yo and Markdown Preview Enhanced">
+  <meta name="twitter:description" content="Creator of Yo, a compiled systems language for a loop with no person in it: written by models, checked by the compiler, auditable by people. Maintainer of Markdown Preview Enhanced for VS Code.">
+  <meta name="twitter:image" content="https://shd101wyy.github.io/assets/img/og.jpg">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon-64x64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>
+    (function () {
+      var d = document.documentElement, l = null;
+      try { l = localStorage.getItem('lang'); } catch (e) {}
+      if (l !== 'en' && l !== 'zh') {
+        l = (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+      }
+      d.classList.add('js');
+      if (l === 'zh') { d.classList.add('zh'); d.lang = 'zh-CN'; }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yiyi Wang",
+    "url": "https://shd101wyy.github.io/",
+    "jobTitle": "Web Dev Manager",
+    "worksFor": { "@type": "Organization", "name": "Runtime Verification Inc.", "url": "https://runtimeverification.com/" },
+    "email": "mailto:shd101wyy@gmail.com",
+    "sameAs": ["https://github.com/shd101wyy"]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main"><span class="l-en" lang="en">Skip to content</span><span class="l-zh" lang="zh-CN">跳到正文</span></a>
+
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></symbol>
+    <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V4H6l6 8-6 8h12v-3"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M14 2v6h6"/><path d="M4 22c0 .6.4 1 1 1h14c.6 0 1-.4 1-1V8l-6-6H5c-.6 0-1 .4-1 1z"/></symbol>
+    <symbol id="i-present" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/img/yo-logo.svg" width="26" height="26" alt="" aria-hidden="true">
+        <span>Yiyi Wang</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary" data-i18n-attr="aria-label" data-en="Primary" data-zh="主导航">
+        <a href="#about"><span class="l-en" lang="en">About</span><span class="l-zh" lang="zh-CN">关于</span></a>
+        <a href="#work"><span class="l-en" lang="en">Work</span><span class="l-zh" lang="zh-CN">项目</span></a>
+        <a href="#contact"><span class="l-en" lang="en">Contact</span><span class="l-zh" lang="zh-CN">联系</span></a>
+        <a class="nav-github" href="https://github.com/shd101wyy" target="_blank" rel="noopener">
+          <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"/></svg>GitHub
+        </a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label" data-en="Language" data-zh="语言">
+          <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label" data-en="Menu" data-zh="菜单">
+          <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow hero-glow-a"></div>
+        <div class="hero-glow hero-glow-b"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="l-en" lang="en">Yiyi Wang · Web Dev Manager at Runtime Verification</span>
+            <span class="l-zh" lang="zh-CN">Yiyi Wang · Runtime Verification 的 Web 开发经理</span>
+          </p>
+          <h1>
+            <span class="l-en" lang="en">A language for a loop with <em class="accent">no person in it.</em></span>
+            <span class="l-zh" lang="zh-CN">为<em class="accent">没有人的回路</em>，设计一门语言。</span>
+          </h1>
+          <p class="lede">
+            <span class="l-en" lang="en"><strong class="motto">Written by models. Checked by the compiler. Auditable by people.</strong> That's <strong>Yo</strong> (柚), the compiled systems language I've been designing since 2023: a model writes, the toolchain checks, and a model reads what it reports — while people set the goals and audit the result. I also maintain <strong>Markdown Preview Enhanced</strong>, installed more than 10 million times in VS Code.</span>
+            <span class="l-zh" lang="zh-CN"><strong class="motto">模型来写，编译器来查，人可审计。</strong>这是我从 2023 年起设计的编译型系统语言 <strong>Yo</strong>（柚）背后的想法：模型编写，工具链检查，模型再阅读它的报告；由人设定目标、审计结果。我也是 <strong>Markdown Preview Enhanced</strong> 的维护者——这款 VS Code 扩展的安装量已超过 1000 万。</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://shd101wyy.github.io/Yo/" target="_blank" rel="noopener">
+              <span class="l-en" lang="en">Explore Yo</span><span class="l-zh" lang="zh-CN">了解 Yo</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#work">
+              <span class="l-en" lang="en">See my work</span><span class="l-zh" lang="zh-CN">看看我的项目</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow art-glow-a"></div>
+          <div class="art-glow art-glow-b"></div>
+          <div class="art-shadow"></div>
+
+          <!-- Youyou, the Yo panda. Grouped so each part can be animated
+               (style.css) and the pupils can follow the pointer (main.js). -->
+          <svg class="mascot" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <linearGradient id="m-rind" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#D9E65C"/><stop offset="1" stop-color="#9DBA2C"/>
+              </linearGradient>
+              <radialGradient id="m-flesh" cx="0.5" cy="0.42" r="0.62">
+                <stop offset="0" stop-color="#FFB8A3"/><stop offset="1" stop-color="#F0625A"/>
+              </radialGradient>
+              <linearGradient id="m-leaf" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#4E9A36"/><stop offset="1" stop-color="#7CC04A"/>
+              </linearGradient>
+            </defs>
+            <g class="panda" stroke-linecap="round" stroke-linejoin="round">
+              <g class="p-body">
+                <ellipse cx="160" cy="236" rx="92" ry="70" fill="#FFFFFF" stroke="#26262E" stroke-width="5"/>
+                <ellipse cx="102" cy="288" rx="32" ry="22" fill="#26262E"/>
+                <ellipse cx="218" cy="288" rx="32" ry="22" fill="#26262E"/>
+                <g fill="#F4BDBD">
+                  <ellipse cx="102" cy="293" rx="12" ry="9"/>
+                  <circle cx="88" cy="279" r="4.5"/><circle cx="102" cy="275" r="4.5"/><circle cx="116" cy="279" r="4.5"/>
+                  <ellipse cx="218" cy="293" rx="12" ry="9"/>
+                  <circle cx="204" cy="279" r="4.5"/><circle cx="218" cy="275" r="4.5"/><circle cx="232" cy="279" r="4.5"/>
+                </g>
+              </g>
+              <g class="p-head">
+                <g class="p-ear p-ear-l">
+                  <circle cx="94" cy="66" r="31" fill="#26262E"/>
+                  <circle cx="96" cy="68" r="14" fill="#4A4A56"/>
+                </g>
+                <g class="p-ear p-ear-r">
+                  <circle cx="226" cy="66" r="31" fill="#26262E"/>
+                  <circle cx="224" cy="68" r="14" fill="#4A4A56"/>
+                </g>
+                <g class="p-leaf">
+                  <path d="M158 52 C156 42 158 34 163 26" fill="none" stroke="#5B7A26" stroke-width="5"/>
+                  <path d="M163 32 C170 14 196 8 218 16 C210 36 186 44 163 32 Z" fill="url(#m-leaf)"/>
+                  <path d="M168 30 C182 25 196 20 210 18" fill="none" stroke="#3D7A27" stroke-width="3"/>
+                </g>
+                <ellipse cx="160" cy="126" rx="98" ry="80" fill="#FFFFFF" stroke="#26262E" stroke-width="5"/>
+                <ellipse cx="120" cy="124" rx="25" ry="31" transform="rotate(28 120 124)" fill="#26262E"/>
+                <ellipse cx="200" cy="124" rx="25" ry="31" transform="rotate(-28 200 124)" fill="#26262E"/>
+                <g class="p-eye p-eye-l">
+                  <circle cx="124" cy="120" r="12" fill="#FFFFFF"/>
+                  <g class="p-pupil">
+                    <circle cx="125" cy="121" r="8.5" fill="#26262E"/>
+                    <circle cx="128" cy="117" r="3" fill="#FFFFFF"/>
+                  </g>
+                </g>
+                <g class="p-eye p-eye-r">
+                  <circle cx="196" cy="120" r="12" fill="#FFFFFF"/>
+                  <g class="p-pupil">
+                    <circle cx="195" cy="121" r="8.5" fill="#26262E"/>
+                    <circle cx="198" cy="117" r="3" fill="#FFFFFF"/>
+                  </g>
+                </g>
+                <!-- ^^ eyes, white so they show against the dark eye patches -->
+                <g class="p-happy" fill="none" stroke="#FFFFFF" stroke-width="6">
+                  <path d="M110 127 Q124 106 138 127"/>
+                  <path d="M182 127 Q196 106 210 127"/>
+                </g>
+                <ellipse class="p-blush" cx="98" cy="158" rx="14" ry="8" fill="#FF9E9E" fill-opacity="0.6"/>
+                <ellipse class="p-blush" cx="222" cy="158" rx="14" ry="8" fill="#FF9E9E" fill-opacity="0.6"/>
+                <path class="p-nose" d="M149 148 Q160 143 171 148 Q167 158 160 160 Q153 158 149 148 Z" fill="#26262E"/>
+                <path class="p-mouth" d="M160 160 V166 M148 166 Q154 173 160 166 Q166 173 172 166" fill="none" stroke="#26262E" stroke-width="3.5"/>
+                <g class="p-mouth-happy">
+                  <path d="M146 159 Q160 186 174 159 Z" fill="#26262E"/>
+                  <path d="M153 171 Q160 181 167 171 Z" fill="#F4BDBD"/>
+                </g>
+              </g>
+              <g class="p-hug">
+                <g transform="translate(160 240) scale(0.47) translate(-128 -144)">
+                  <circle cx="128" cy="144" r="102" fill="url(#m-rind)"/>
+                  <path d="M52 104 A86 86 0 0 1 108 60" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="7"/>
+                  <circle cx="128" cy="144" r="90" fill="#FFF4DA"/>
+                  <g fill="url(#m-flesh)" stroke="url(#m-flesh)" stroke-width="12">
+                    <path d="M128 128.4L82.6 83A76 76 0 0 1 173.4 83Z"/>
+                    <path d="M139 148.6L189 98.6A76 76 0 0 1 139 219.2Z"/>
+                    <path d="M117 148.6L117 219.2A76 76 0 0 1 67 98.6Z"/>
+                  </g>
+                  <path d="M117.6 105.4L112 84.1M138.4 105.4L144 84.1M167.2 136.2L188.8 131.9M165 159.3L185.3 167.7M150.2 177.3L162.4 195.6M105.8 177.3L93.6 195.6M91 159.3L70.7 167.7M88.8 136.2L67.2 131.9" fill="none" stroke="#FFD3C6" stroke-opacity="0.75" stroke-width="5"/>
+                </g>
+                <path d="M90 198 Q94 240 124 250" fill="none" stroke="#26262E" stroke-width="34"/>
+                <path d="M230 198 Q226 240 196 250" fill="none" stroke="#26262E" stroke-width="34"/>
+              </g>
+            </g>
+          </svg>
+
+          <div class="chip chip-term">
+            <span class="chip-line"><span class="ps">$</span> yo build run</span>
+            <span class="chip-line chip-out">Hello, world!</span>
+          </div>
+          <div class="chip chip-verify">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+            <span><span class="l-en">checked by the compiler</span><span class="l-zh">编译器来查</span></span>
+          </div>
+          <div class="chip chip-c11">
+            <span class="l-en">compiles to C11</span><span class="l-zh">编译到 C11</span>
+          </div>
+          <div class="chip chip-result">
+            <span class="r">result</span><span class="t">: comptime_int</span><span class="v">= 120</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="stats">
+          <div class="stat">
+            <dt><span class="l-en" lang="en">installs of Markdown Preview Enhanced</span><span class="l-zh" lang="zh-CN">Markdown Preview Enhanced 安装量</span></dt>
+            <dd>10M+</dd>
+          </div>
+          <div class="stat">
+            <dt><span class="l-en" lang="en">GitHub stars across both Markdown Preview Enhanced repos</span><span class="l-zh" lang="zh-CN">Markdown Preview Enhanced 两个仓库的 GitHub Star 合计</span></dt>
+            <dd>6.5k+</dd>
+          </div>
+          <div class="stat">
+            <dt><span class="l-en" lang="en">joined Runtime Verification — still there</span><span class="l-zh" lang="zh-CN">加入 Runtime Verification，至今仍在</span></dt>
+            <dd>2017</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo-cell reveal">
+          <div class="about-photo">
+            <img src="assets/img/portrait.jpg" alt="Selfie of Yiyi Wang with a small child at home" width="840" height="1120" loading="lazy" decoding="async" data-i18n-attr="alt" data-en="Selfie of Yiyi Wang with a small child at home" data-zh="Yiyi Wang 和一个小朋友的居家自拍">
+          </div>
+        </div>
+
+        <div class="about-head reveal">
+          <p class="eyebrow"><span class="num">01</span><span class="l-en" lang="en">About</span><span class="l-zh" lang="zh-CN">关于</span></p>
+          <h2><span class="l-en" lang="en">From hating <code>for</code> loops to designing a language.</span><span class="l-zh" lang="zh-CN">从看不懂 <code>for</code> 循环，到设计一门语言。</span></h2>
+        </div>
+
+        <div class="about-body reveal">
+          <div class="l-en" lang="en">
+            <p>I'm Yiyi Wang, a software engineer and Web Dev Manager at Runtime Verification — a company built around formal methods and the K framework. I've been there since 2017.</p>
+            <p>I started Markdown Preview Enhanced in 2015, during university, because writing LaTeX was too slow and no Markdown preview did both math and scroll sync the way I wanted. I've maintained it ever since, through the move from Atom to VS Code.</p>
+            <p>Since 2023 I've been designing Yo. It's named after <span lang="zh-CN">柚</span> (yòu), the pomelo — my daughter's nickname — and it distills the best ideas from fifteen years of hopping between languages.</p>
+          </div>
+          <div class="l-zh" lang="zh-CN">
+            <p>我是 Yiyi Wang，软件工程师，现任 Runtime Verification 的 Web 开发经理。这家公司围绕形式化方法和 K 框架而建，我从 2017 年起在这里工作。</p>
+            <p>2015 年，还在读大学的我写下了 Markdown Preview Enhanced：当时用 LaTeX 写东西太慢，而又没有一个 Markdown 预览能同时满足我对数学公式和滚动同步的需求。从那以后我一直维护着它，并把它从 Atom 带到了 VS Code。</p>
+            <p>从 2023 年起，我在设计 Yo。它的名字来自“柚”——我女儿的小名——也凝结了我十几年来在各种编程语言之间跳来跳去收集到的好想法。</p>
+          </div>
+
+          <blockquote class="pull-quote">
+            <span class="l-en" lang="en">To build something great, you need to be its user and enjoy using it.</span>
+            <span class="l-zh" lang="zh-CN">要做出一个好东西，你得是它的用户，并且真心喜欢用它。</span>
+          </blockquote>
+
+          <ol class="timeline">
+            <li><time datetime="2015">2015</time><p><span class="l-en" lang="en">Created Markdown Preview Enhanced for the Atom editor.</span><span class="l-zh" lang="zh-CN">为 Atom 编辑器写下 Markdown Preview Enhanced。</span></p></li>
+            <li><time datetime="2017">2017</time><p><span class="l-en" lang="en">Joined Runtime Verification, and rewrote Markdown Preview Enhanced in TypeScript for VS Code.</span><span class="l-zh" lang="zh-CN">加入 Runtime Verification，并用 TypeScript 重写了 VS Code 版的 Markdown Preview Enhanced。</span></p></li>
+            <li><time datetime="2023">2023</time><p><span class="l-en" lang="en">Started sketching a programming language of my own.</span><span class="l-zh" lang="zh-CN">开始构思一门自己的编程语言。</span></p></li>
+            <li><time datetime="2024">2024</time><p><span class="l-en" lang="en">My daughter was born. The language became Yo (柚), after her nickname.</span><span class="l-zh" lang="zh-CN">女儿出生。这门语言以她的小名命名为 Yo（柚）。</span></p></li>
+            <li class="now"><time><span class="l-en" lang="en">Now</span><span class="l-zh" lang="zh-CN">现在</span></time><p><span class="l-en" lang="en">Building Yo toward a loop with no person in it — a model writes, the toolchain checks, a model reads the report, people audit — and maintaining Markdown Preview Enhanced.</span><span class="l-zh" lang="zh-CN">朝着一个没有人参与的回路开发 Yo——模型编写，工具链检查，模型审阅，人来审计——同时继续维护 Markdown Preview Enhanced。</span></p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Featured work ============ -->
+    <section class="section" id="work">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="num">02</span><span class="l-en" lang="en">Selected work</span><span class="l-zh" lang="zh-CN">精选项目</span></p>
+          <h2><span class="l-en" lang="en">What I'm building now.</span><span class="l-zh" lang="zh-CN">我正在做的事。</span></h2>
+          <p class="section-sub">
+            <span class="l-en" lang="en">A programming language, and the Markdown extension I've maintained for more than a decade.</span>
+            <span class="l-zh" lang="zh-CN">一门编程语言，以及一个我维护了十多年的 Markdown 扩展。</span>
+          </p>
+        </header>
+
+        <!-- Yo -->
+        <article class="project reveal">
+          <header class="project-head">
+            <div class="project-id">
+              <img src="assets/img/yo-logo.svg" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>Yo <span class="hanzi" lang="zh-CN">柚</span></h3>
+                <p class="project-tag"><span class="l-en" lang="en">Creator · systems programming language</span><span class="l-zh" lang="zh-CN">作者 · 系统编程语言</span></p>
+              </div>
+            </div>
+            <div class="project-meta">
+              <span class="meta-chip" data-stars="shd101wyy/Yo">
+                <svg class="icon icon-fill star" aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only"><span class="l-en" lang="en">GitHub stars: </span><span class="l-zh" lang="zh-CN">GitHub Star：</span></span><span>43</span>
+              </span>
+              <span class="meta-chip">WIP</span>
+              <span class="meta-chip">C11</span>
+              <a class="btn btn-small btn-ghost" href="https://github.com/shd101wyy/Yo" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+            </div>
+          </header>
+
+          <div class="project-grid">
+            <div class="project-visual">
+              <div class="window">
+                <div class="window-bar">
+                  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="window-title"><img src="assets/img/yo-logo.svg" width="14" height="14" alt="" loading="lazy" decoding="async">factorial.yo</span>
+                </div>
+                <div class="window-body">
+<pre class="code" aria-label="Yo"><code><span class="line"><span class="ln">1</span><span class="lc"><span class="tf">factorial</span> <span class="to">::</span></span></span>
+<span class="line"><span class="ln">2</span><span class="lc">  <span class="tp">(</span><span class="tk">fn</span><span class="tp">(</span><span class="tk">comptime</span><span class="tp">(</span>n<span class="tp">)</span> <span class="tp">:</span> <span class="tt">comptime_int</span><span class="tp">)</span> <span class="to">-&gt;</span> <span class="tk">comptime</span><span class="tp">(</span><span class="tt">comptime_int</span><span class="tp">))</span><span class="tp">(</span></span></span>
+<span class="line"><span class="ln">3</span><span class="lc">    <span class="tk">cond</span><span class="tp">(</span></span></span>
+<span class="line"><span class="ln">4</span><span class="lc">      <span class="tp">(</span>n <span class="tn">&lt;=</span> <span class="tn">1</span><span class="tp">)</span> <span class="tk">=&gt;</span> <span class="tn">1</span><span class="tp">,</span></span></span>
+<span class="line"><span class="ln">5</span><span class="lc">      <span class="tk">true</span> <span class="tk">=&gt;</span> <span class="tp">(</span>n <span class="tn">*</span> <span class="tf">recur</span><span class="tp">(</span>n <span class="tn">-</span> <span class="tn">1</span><span class="tp">))</span></span></span>
+<span class="line"><span class="ln">6</span><span class="lc">    <span class="tp">)</span></span></span>
+<span class="line"><span class="ln">7</span><span class="lc">  <span class="tp">);</span></span></span>
+<span class="line"><span class="ln">8</span><span class="lc"></span></span>
+<span class="line hl"><span class="ln">9</span><span class="lc"><span class="hl-box">result</span> <span class="to">::</span> <span class="tf">factorial</span><span class="tp">(</span><span class="tn">5</span><span class="tp">);</span></span></span></code></pre>
+                  <div class="hover-card">
+                    <span class="r">result</span>
+                    <span class="t">: comptime_int</span>
+                    <span class="v">= 120</span>
+                  </div>
+                </div>
+                <div class="window-status" aria-hidden="true">
+                  <span>Yo</span><span>UTF-8</span><span>C11</span>
+                  <span class="status-ok"><svg class="icon"><use href="#i-check"/></svg>yo check</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-lead">
+              <p class="project-desc">
+                <span class="l-en" lang="en">A compiled systems language for LLMs to write safe, correct and fast programs, for its toolchain to check them, and for people to audit the result — built for a loop with no person in it.</span>
+                <span class="l-zh" lang="zh-CN">一门编译型系统语言：让 LLM 写出安全、正确、快速的程序，由工具链检查，并可供人审计——为一个没有人参与的回路而设计。</span>
+              </p>
+            </div>
+
+            <div class="project-detail">
+              <ul class="features">
+                <li>
+                  <span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+                  <div><b><span class="l-en" lang="en">Written by models</span><span class="l-zh" lang="zh-CN">模型来写</span></b><span class="d"><span class="l-en" lang="en">Plain text for a model to write: one way to write each thing, no operator precedence, diagnostics that carry a repair.</span><span class="l-zh" lang="zh-CN">为模型而写的纯文本：一件事只有一种写法，没有运算符优先级，诊断信息自带修复。</span></span></div>
+                </li>
+                <li>
+                  <span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                  <div><b><span class="l-en" lang="en">Checked by the compiler</span><span class="l-zh" lang="zh-CN">编译器来查</span></b><span class="d"><span class="l-en" lang="en">Types, ownership and borrowing, <code>requires</code> and <code>ensures</code> contracts proved by Z3, and compile-time evaluation.</span><span class="l-zh" lang="zh-CN">类型、所有权与借用，由 Z3 证明的 <code>requires</code> 和 <code>ensures</code> 契约，以及编译期求值。</span></span></div>
+                </li>
+                <li>
+                  <span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>
+                  <div><b><span class="l-en" lang="en">Auditable by people</span><span class="l-zh" lang="zh-CN">人可审计</span></b><span class="d"><span class="l-en" lang="en">Source stays plain text, the spec is written for people, and the emitted C is kept legible.</span><span class="l-zh" lang="zh-CN">源码是纯文本，规约为人而写，生成的 C 代码保持可读。</span></span></div>
+                </li>
+                <li>
+                  <span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span>
+                  <div><b><span class="l-en" lang="en">A reader with no memory</span><span class="l-zh" lang="zh-CN">给不记得上下文的读者</span></b><span class="d"><span class="l-en" lang="en"><code>yo context</code> is the whole language guide for the installed version: what a model needs is in the file or one query away.</span><span class="l-zh" lang="zh-CN"><code>yo context</code> 就是当前版本完整的语言指南：模型需要的东西都在文件里，或一次查询之遥。</span></span></div>
+                </li>
+                <li>
+                  <span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+                  <div><b><span class="l-en" lang="en">Self-hosted, to C11</span><span class="l-zh" lang="zh-CN">自举，生成 C11</span></b><span class="d"><span class="l-en" lang="en">The compiler is written in Yo and builds itself. It compiles to C11, and your C compiler finishes the job.</span><span class="l-zh" lang="zh-CN">编译器用 Yo 编写，可以构建自身。它编译到 C11，剩下的交给你的 C 编译器。</span></span></div>
+                </li>
+              </ul>
+
+            </div>
+          </div>
+
+          <div class="project-foot">
+                <div class="install">
+                  <code class="install-cmd" id="yo-install" tabindex="0" aria-label="Install Yo"><span class="ps">$</span> curl -sSL https://shd101wyy.github.io/Yo/install.sh | sh</code>
+                  <button class="copy-btn" type="button" data-copy="curl -sSL https://shd101wyy.github.io/Yo/install.sh | sh" data-i18n-attr="aria-label" data-en="Copy install command" data-zh="复制安装命令">
+                    <svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+                    <svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg>
+                  </button>
+                </div>
+
+                <div class="project-links">
+                  <a class="btn btn-small btn-ghost" href="https://shd101wyy.github.io/Yo/" target="_blank" rel="noopener"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-CN">文档</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+                  <a class="btn btn-small btn-ghost" href="https://marketplace.visualstudio.com/items?itemName=shd101wyy.yolang" target="_blank" rel="noopener"><span class="l-en" lang="en">VS Code extension</span><span class="l-zh" lang="zh-CN">VS Code 扩展</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+                </div>
+          </div>
+        </article>
+
+        <!-- Markdown Preview Enhanced -->
+        <article class="project reverse reveal">
+          <header class="project-head">
+            <div class="project-id">
+              <img class="app-icon" src="assets/img/mpe.png" width="56" height="56" alt="" loading="lazy" decoding="async">
+              <div>
+                <h3>Markdown Preview Enhanced</h3>
+                <p class="project-tag"><span class="l-en" lang="en">Creator &amp; maintainer · VS Code extension</span><span class="l-zh" lang="zh-CN">作者兼维护者 · VS Code 扩展</span></p>
+              </div>
+            </div>
+            <div class="project-meta">
+              <span class="meta-chip" data-stars="shd101wyy/vscode-markdown-preview-enhanced">
+                <svg class="icon icon-fill star" aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only"><span class="l-en" lang="en">GitHub stars: </span><span class="l-zh" lang="zh-CN">GitHub Star：</span></span><span>2.1k</span>
+              </span>
+              <span class="meta-chip">10M+ <span class="l-en">installs</span><span class="l-zh">安装</span></span>
+              <a class="btn btn-small btn-ghost" href="https://github.com/shd101wyy/vscode-markdown-preview-enhanced" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+            </div>
+          </header>
+
+          <div class="project-grid">
+            <div class="project-lead">
+              <p class="project-desc">
+                <span class="l-en" lang="en">One of the most popular Markdown extensions for Visual Studio Code. It turns the editor into a place to write: live scroll sync, math, diagrams, wikilinks with a graph view, pandoc, export to PDF, HTML and images, presentations, code chunks, AI translation and more.</span>
+                <span class="l-zh" lang="zh-CN">Visual Studio Code 上最受欢迎的 Markdown 扩展之一，让编辑器成为真正的写作之地：实时滚动同步、数学公式、图表、双链与图谱、pandoc、导出为 PDF / HTML / 图片、演示文稿、代码块、AI 翻译等等。</span>
+              </p>
+            </div>
+
+            <div class="project-visual">
+              <div class="window mpe-window" role="img" data-i18n-attr="aria-label" data-en="Markdown Preview Enhanced: the Markdown source on the left and its rendered preview on the right, scrolled to the same line" data-zh="Markdown Preview Enhanced：左侧是 Markdown 源码，右侧是渲染后的预览，两边滚动到同一行">
+                <div class="window-bar">
+                  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="window-title"><img src="assets/img/mpe.png" width="14" height="14" alt="" loading="lazy" decoding="async">notes.md — Markdown Preview Enhanced</span>
+                  <span class="sync-badge"><svg class="icon" aria-hidden="true"><use href="#i-sync"/></svg><span class="l-en">synced</span><span class="l-zh">已同步</span></span>
+                </div>
+                <div class="mpe-panes" aria-hidden="true">
+                  <div class="pane pane-src">
+                    <div class="pane-tab"><span class="l-en">notes.md</span><span class="l-zh">笔记.md</span></div>
+<pre class="code md-code"><code><span class="line"><span class="ln">1</span><span class="lc"><span class="md-h"><span class="l-en"># Week 12 · Compilers</span><span class="l-zh"># 第十二周 · 编译原理</span></span></span></span>
+<span class="line"><span class="ln">2</span><span class="lc"></span></span>
+<span class="line"><span class="ln">3</span><span class="lc"><span class="l-en">A parser is </span><span class="l-zh">解析器是</span><span class="md-b">**<span class="l-en">pure</span><span class="l-zh">纯函数</span>**</span><span class="l-en">.</span><span class="l-zh">。</span></span></span>
+<span class="line"><span class="ln">4</span><span class="lc"></span></span>
+<span class="line"><span class="ln">5</span><span class="lc"><span class="md-li">- [x]</span> <span class="l-en">Lexer</span><span class="l-zh">词法分析</span></span></span>
+<span class="line"><span class="ln">6</span><span class="lc"><span class="md-li">- [ ]</span> <span class="l-en">Parser</span><span class="l-zh">语法分析</span></span></span>
+<span class="line"><span class="ln">7</span><span class="lc"></span></span>
+<span class="line"><span class="ln">8</span><span class="lc"><span class="md-math hl">$$ E = mc^2 $$</span></span></span>
+<span class="line"><span class="ln">9</span><span class="lc"></span></span>
+<span class="line"><span class="ln">10</span><span class="lc"><span class="md-li">```</span><span class="md-h">mermaid</span></span></span>
+<span class="line"><span class="ln">11</span><span class="lc"><span class="md-b">graph LR</span></span></span>
+<span class="line"><span class="ln">12</span><span class="lc">  <span class="l-en">Lexer</span><span class="l-zh">词法</span> <span class="md-li">--&gt;</span> <span class="l-en">Parser</span><span class="l-zh">语法</span></span></span>
+<span class="line"><span class="ln">13</span><span class="lc">  <span class="l-en">Parser</span><span class="l-zh">语法</span> <span class="md-li">--&gt;</span> <span class="l-en">Types</span><span class="l-zh">类型</span></span></span>
+<span class="line"><span class="ln">14</span><span class="lc"><span class="md-li">```</span></span></span></code></pre>
+                    <span class="scroll-thumb"></span>
+                  </div>
+                  <div class="pane pane-view">
+                    <div class="pane-tab"><span class="l-en">Preview</span><span class="l-zh">预览</span></div>
+                    <div class="md-rendered">
+                      <p class="md-h1"><span class="l-en">Week 12 · Compilers</span><span class="l-zh">第十二周 · 编译原理</span></p>
+                      <p class="md-p"><span class="l-en">A parser is </span><span class="l-zh">解析器是</span><strong><span class="l-en">pure</span><span class="l-zh">纯函数</span></strong><span class="l-en">.</span><span class="l-zh">。</span></p>
+                      <ul class="md-tasks">
+                        <li class="done"><span class="l-en">Lexer</span><span class="l-zh">词法分析</span></li>
+                        <li><span class="l-en">Parser</span><span class="l-zh">语法分析</span></li>
+                      </ul>
+                      <div class="md-math-out hl"><i>E</i> = <i>mc</i><sup>2</sup></div>
+                      <div class="md-diagram"><b><span class="l-en">Lexer</span><span class="l-zh">词法</span></b><i></i><b><span class="l-en">Parser</span><span class="l-zh">语法</span></b><i></i><b><span class="l-en">Types</span><span class="l-zh">类型</span></b></div>
+                    </div>
+                    <span class="scroll-thumb"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-detail">
+              <ul class="features">
+                <li>
+                  <span class="fi fi-coral"><svg class="icon" aria-hidden="true"><use href="#i-sync"/></svg></span>
+                  <div><b><span class="l-en" lang="en">Live preview &amp; scroll sync</span><span class="l-zh" lang="zh-CN">实时预览与滚动同步</span></b><span class="d"><span class="l-en" lang="en">The preview follows the editor, and the editor follows the preview.</span><span class="l-zh" lang="zh-CN">预览跟随编辑器，编辑器也跟随预览。</span></span></div>
+                </li>
+                <li>
+                  <span class="fi fi-coral"><svg class="icon" aria-hidden="true"><use href="#i-sigma"/></svg></span>
+                  <div><b><span class="l-en" lang="en">Math &amp; diagrams</span><span class="l-zh" lang="zh-CN">数学与图表</span></b><span class="d"><span class="l-en" lang="en">KaTeX, MathJax, Mermaid, PlantUML, Vega, D2, TikZ and more.</span><span class="l-zh" lang="zh-CN">支持 KaTeX、MathJax、Mermaid、PlantUML、Vega、D2、TikZ 等。</span></span></div>
+                </li>
+                <li>
+                  <span class="fi fi-coral"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg></span>
+                  <div><b><span class="l-en" lang="en">Wikilinks, backlinks &amp; graph</span><span class="l-zh" lang="zh-CN">双链、反向链接与图谱</span></b><span class="d"><span class="l-en" lang="en">Link notes like a wiki, then see how they connect.</span><span class="l-zh" lang="zh-CN">像 wiki 一样链接笔记，并看清它们之间的联系。</span></span></div>
+                </li>
+                <li>
+                  <span class="fi fi-coral"><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg></span>
+                  <div><b><span class="l-en" lang="en">Pandoc &amp; export</span><span class="l-zh" lang="zh-CN">Pandoc 与导出</span></b><span class="d"><span class="l-en" lang="en">PDF, HTML, PNG, JPEG and eBooks, straight from the editor.</span><span class="l-zh" lang="zh-CN">在编辑器里直接导出 PDF、HTML、PNG、JPEG 和电子书。</span></span></div>
+                </li>
+                <li>
+                  <span class="fi fi-coral"><svg class="icon" aria-hidden="true"><use href="#i-present"/></svg></span>
+                  <div><b><span class="l-en" lang="en">Presentations &amp; code chunks</span><span class="l-zh" lang="zh-CN">演示文稿与代码块</span></b><span class="d"><span class="l-en" lang="en">Write slides in Markdown; run code inside the document.</span><span class="l-zh" lang="zh-CN">用 Markdown 写幻灯片，在文档里直接运行代码。</span></span></div>
+                </li>
+                <li>
+                  <span class="fi fi-coral"><svg class="icon" aria-hidden="true"><use href="#i-lang"/></svg></span>
+                  <div><b><span class="l-en" lang="en">AI translation</span><span class="l-zh" lang="zh-CN">AI 翻译</span></b><span class="d"><span class="l-en" lang="en">Preview a note translated into Chinese by the AI provider of your choice — the file stays untouched.</span><span class="l-zh" lang="zh-CN">用你选择的 AI 服务商把笔记翻译成中文预览，原文件保持不变。</span></span></div>
+                </li>
+              </ul>
+
+              <div class="project-links">
+                <a class="btn btn-small btn-ghost" href="https://shd101wyy.github.io/markdown-preview-enhanced/" target="_blank" rel="noopener"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-CN">文档</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+                <a class="btn btn-small btn-ghost" href="https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced" target="_blank" rel="noopener"><span class="l-en" lang="en">Marketplace</span><span class="l-zh" lang="zh-CN">扩展市场</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ More projects ============ -->
+    <section class="section section-more" id="projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="num">03</span><span class="l-en" lang="en">More projects</span><span class="l-zh" lang="zh-CN">更多项目</span></p>
+          <h2><span class="l-en" lang="en">Experiments, libraries, and a game or two.</span><span class="l-zh" lang="zh-CN">实验、库，还有一两个小游戏。</span></h2>
+          <p class="section-sub">
+            <span class="l-en" lang="en">Smaller things I've built along the way — most recently, the ecosystem growing around Yo.</span>
+            <span class="l-zh" lang="zh-CN">一路顺手做的小东西——最近的多半围绕 Yo 的生态。</span>
+          </p>
+        </header>
+
+        <div class="grid-cards">
+          <article class="mini reveal" style="--c1:#d9e65c;--c2:#7cc04a">
+            <a class="mini-main" href="https://github.com/shd101wyy/crossnote" target="_blank" rel="noopener"><span class="mini-icon" aria-hidden="true">c</span><h3>crossnote<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></h3></a>
+            <p><span class="l-en" lang="en">The Markdown engine behind Markdown Preview Enhanced, published as a library.</span><span class="l-zh" lang="zh-CN">Markdown Preview Enhanced 背后的 Markdown 引擎，以库的形式发布。</span></p>
+            <div class="mini-foot"><span>TypeScript</span><span class="stars" data-stars="shd101wyy/crossnote"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only"><span class="l-en" lang="en">GitHub stars: </span><span class="l-zh" lang="zh-CN">GitHub Star：</span></span><span>574</span></span><a class="mini-link" href="https://shd101wyy.github.io/crossnote/" target="_blank" rel="noopener"><span class="l-en">API docs</span><span class="l-zh">API 文档</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></div>
+          </article>
+
+          <article class="mini reveal" style="--c1:#d9e65c;--c2:#7cc04a">
+            <a class="mini-main" href="https://github.com/shd101wyy/markdown-yo" target="_blank" rel="noopener"><span class="mini-icon" aria-hidden="true">m</span><h3>markdown-yo<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></h3></a>
+            <p><span class="l-en" lang="en">A high-performance Markdown-to-HTML converter written in Yo.</span><span class="l-zh" lang="zh-CN">用 Yo 编写的高性能 Markdown 转 HTML 转换器。</span></p>
+            <div class="mini-foot"><span>Yo</span><span class="stars" data-stars="shd101wyy/markdown-yo"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only"><span class="l-en" lang="en">GitHub stars: </span><span class="l-zh" lang="zh-CN">GitHub Star：</span></span><span>2</span></span><a class="mini-link" href="https://shd101wyy.github.io/markdown-yo/" target="_blank" rel="noopener"><span class="l-en">Try it</span><span class="l-zh">在线试用</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></div>
+          </article>
+
+          <article class="mini reveal" style="--c1:#ffb199;--c2:#f0625a">
+            <a class="mini-main" href="https://github.com/shd101wyy/tetris-yo" target="_blank" rel="noopener"><span class="mini-icon" aria-hidden="true">t</span><h3>tetris-yo<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></h3></a>
+            <p><span class="l-en" lang="en">Tetris written in Yo on top of raylib-yo — and it runs in the browser.</span><span class="l-zh" lang="zh-CN">用 Yo 基于 raylib-yo 写的俄罗斯方块，可以直接在浏览器里玩。</span></p>
+            <div class="mini-foot"><span>Yo</span><span class="stars" data-stars="shd101wyy/tetris-yo" hidden><svg class="icon icon-fill" aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only"><span class="l-en" lang="en">GitHub stars: </span><span class="l-zh" lang="zh-CN">GitHub Star：</span></span><span></span></span><a class="mini-link" href="https://shd101wyy.github.io/tetris-yo/" target="_blank" rel="noopener"><span class="l-en">Play</span><span class="l-zh">开玩</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></div>
+          </article>
+
+          <article class="mini reveal" style="--c1:#c8f08a;--c2:#4e9a36">
+            <a class="mini-main" href="https://github.com/shd101wyy/raylib-yo" target="_blank" rel="noopener"><span class="mini-icon" aria-hidden="true">r</span><h3>raylib-yo<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></h3></a>
+            <p><span class="l-en" lang="en">Raylib bindings for Yo, for games and graphics.</span><span class="l-zh" lang="zh-CN">Yo 语言的 Raylib 绑定，用来做游戏和图形。</span></p>
+            <div class="mini-foot"><span>Yo</span><span class="stars" data-stars="shd101wyy/raylib-yo" hidden><svg class="icon icon-fill" aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only"><span class="l-en" lang="en">GitHub stars: </span><span class="l-zh" lang="zh-CN">GitHub Star：</span></span><span></span></span></div>
+          </article>
+
+          <article class="mini reveal" style="--c1:#a9d6ff;--c2:#5b9df9">
+            <a class="mini-main" href="https://github.com/shd101wyy/logic.js" target="_blank" rel="noopener"><span class="mini-icon" aria-hidden="true">λ</span><h3>logic.js<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></h3></a>
+            <p><span class="l-en" lang="en">A modified miniKanren in JavaScript — relational programming with <code>run</code>, <code>==</code> and <code>fresh</code>.</span><span class="l-zh" lang="zh-CN">用 JavaScript 实现的 miniKanren 变体——用 <code>run</code>、<code>==</code> 和 <code>fresh</code> 进行关系式编程。</span></p>
+            <div class="mini-foot"><span>JavaScript</span><span class="stars" data-stars="shd101wyy/logic.js"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only"><span class="l-en" lang="en">GitHub stars: </span><span class="l-zh" lang="zh-CN">GitHub Star：</span></span><span>34</span></span><a class="mini-link" href="https://shd101wyy.github.io/logic.js/" target="_blank" rel="noopener"><span class="l-en">Demo</span><span class="l-zh">演示</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></div>
+          </article>
+
+          <article class="mini reveal" style="--c1:#e2c8ff;--c2:#a06ef5">
+            <a class="mini-main" href="https://github.com/shd101wyy/qubit.js" target="_blank" rel="noopener"><span class="mini-icon" aria-hidden="true">q</span><h3>qubit.js<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></h3></a>
+            <p><span class="l-en" lang="en">A very simple quantum computing circuit simulator.</span><span class="l-zh" lang="zh-CN">一个非常简单的量子电路模拟器。</span></p>
+            <div class="mini-foot"><span>JavaScript</span><span class="stars" data-stars="shd101wyy/qubit.js"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-star"/></svg><span class="sr-only"><span class="l-en" lang="en">GitHub stars: </span><span class="l-zh" lang="zh-CN">GitHub Star：</span></span><span>23</span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta reveal">
+          <p class="eyebrow eyebrow-center"><span class="num">04</span><span class="l-en" lang="en">Contact</span><span class="l-zh" lang="zh-CN">联系</span></p>
+          <h2><span class="l-en" lang="en">Let's build something.</span><span class="l-zh" lang="zh-CN">一起做点什么。</span></h2>
+          <p>
+            <span class="l-en" lang="en">The quickest way to reach me is email. For bugs and feature requests on my projects, GitHub issues work best.</span>
+            <span class="l-zh" lang="zh-CN">最快找到我的方式是邮件。想给我的项目提 bug 或功能建议，用 GitHub issue 最合适。</span>
+          </p>
+          <div class="mail">
+            <a class="mail-addr" href="mailto:shd101wyy@gmail.com">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>shd101wyy@gmail.com</span>
+            </a>
+            <button class="copy-btn" type="button" data-copy="shd101wyy@gmail.com" data-i18n-attr="aria-label" data-en="Copy email address" data-zh="复制邮箱地址">
+              <svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+              <svg class="icon i-done" aria-hidden="true"><use href="#i-check"/></svg>
+            </button>
+          </div>
+          <div class="cta-links">
+            <a class="btn btn-primary" href="https://github.com/shd101wyy" target="_blank" rel="noopener"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+            <a class="btn btn-ghost" href="https://github.com/sponsors/shd101wyy" target="_blank" rel="noopener"><span class="l-en" lang="en">Support my work</span><span class="l-zh" lang="zh-CN">赞助我</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+            <a class="btn btn-ghost" href="https://marketplace.visualstudio.com/publishers/shd101wyy" target="_blank" rel="noopener"><span class="l-en" lang="en">VS Code Marketplace</span><span class="l-zh" lang="zh-CN">VS Code 扩展市场</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Yiyi Wang</p>
+      <p><span class="l-en" lang="en">Built with plain HTML, CSS and JavaScript — no frameworks.</span><span class="l-zh" lang="zh-CN">使用原生 HTML、CSS 和 JavaScript 构建，没有任何框架。</span></p>
+      <a class="footer-link" href="https://github.com/shd101wyy/shd101wyy.github.io" target="_blank" rel="noopener"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-CN">源码</span><svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Template for assets/img/og.jpg (1200×630). Not deployed. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>og</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    html, body { overflow: hidden; }
+    body { width: 1200px; height: 630px; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .og {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      align-items: center;
+      gap: 24px;
+      width: 1200px;
+      height: 630px;
+      padding: 56px 72px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .og::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(560px 420px at 88% 6%, rgba(217, 230, 92, 0.2), transparent 65%),
+        radial-gradient(480px 380px at 4% 100%, rgba(240, 98, 90, 0.16), transparent 65%),
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 60px 60px;
+    }
+    .og h1 {
+      margin: 0;
+      font-size: 54px;
+      font-weight: 650;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+    }
+    .og h1 span { display: block; }
+    .og h1 .accent { font-size: 1.1em; }
+    .og .eyebrow { margin-bottom: 26px; font-size: 16px; }
+    .og p { margin: 26px 0 0; color: var(--text-2); font-size: 22px; line-height: 1.45; }
+    .og p strong { color: var(--text); font-weight: 600; }
+    .og .site {
+      position: absolute;
+      left: 72px;
+      bottom: 44px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-3);
+      font-family: var(--mono);
+      font-size: 17px;
+    }
+    .og .site img { width: 22px; height: 22px; }
+    .og .mascot {
+      position: static;
+      width: 100%;
+      height: auto;
+      filter: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="og">
+    <div>
+      <p class="eyebrow">Yiyi Wang · Web Dev Manager at Runtime Verification</p>
+      <h1><span>Written by models.</span><span>Checked by the compiler.</span><span class="accent">Auditable by people.</span></h1>
+      <p>Creator of <strong>Yo</strong> (柚), a compiled systems language.<br>Maintainer of <strong>Markdown Preview Enhanced</strong>.</p>
+    </div>
+    <img class="mascot" src="assets/img/yo-mascot.svg" width="320" height="320" alt="">
+    <div class="site"><img src="assets/img/yo-logo.svg" alt="">shd101wyy.github.io</div>
+  </div>
+</body>
+</html>
