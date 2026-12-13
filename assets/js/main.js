@@ -256,6 +256,44 @@
     applyFilter(new URLSearchParams(location.search).get('tag') || '', false);
   }
 
+  /* ---------- comments under a blog post ----------
+     They are a GitHub Discussion, shown by giscus. The widget is added only
+     once the comments come near the viewport, so a reader who never gets
+     there never loads anything from a third party. Without JavaScript the
+     note and the link to GitHub stay. */
+  document.querySelectorAll('[data-comments]').forEach(function (section) {
+    if (!('IntersectionObserver' in window)) return;
+
+    var show = function () {
+      var script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      // "specific" is the name the widget's own configuration page uses
+      script.setAttribute('data-mapping', 'specific');
+      script.setAttribute('data-term', section.dataset.term);
+      script.setAttribute('data-strict', '0');
+      script.setAttribute('data-reactions-enabled', '1');
+      script.setAttribute('data-emit-metadata', '0');
+      script.setAttribute('data-input-position', 'top');
+      script.setAttribute('data-theme', 'transparent_dark');
+      script.setAttribute('data-lang', currentLang() === 'zh' ? 'zh-CN' : 'en');
+      script.setAttribute('data-loading', 'lazy');
+      ['repo', 'repoId', 'category', 'categoryId'].forEach(function (name) {
+        var attribute = 'data-' + name.replace(/[A-Z]/g, function (letter) { return '-' + letter.toLowerCase(); });
+        script.setAttribute(attribute, section.dataset[name]);
+      });
+      section.appendChild(script);
+    };
+
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      near.disconnect();
+      show();
+    }, { rootMargin: '600px 0px' });
+    near.observe(section);
+  });
+
   /* ---------- live GitHub star counts ----------
      The markup carries today's numbers as a fallback, so nothing breaks
      when the API is unreachable or rate-limited. */

@@ -39,6 +39,18 @@ const BLOG_INDEX = '/blog/';
 const HOME_LIST_LENGTH = 3;
 const THEME = 'yiyi-dark';
 
+/* Comments under each post are a GitHub Discussion of this repository, shown
+   by giscus (https://giscus.app). To switch them on: allow Discussions for the
+   repository, install the giscus app on it (https://github.com/apps/giscus),
+   then copy the ids from https://giscus.app. Until both ids are filled in,
+   posts have no comments section and nothing is loaded from giscus. */
+const COMMENTS = {
+  repo: 'shd101wyy/shd101wyy.github.io',
+  repoId: 'MDEwOlJlcG9zaXRvcnk5ODQ2ODk2',
+  category: 'Announcements',
+  categoryId: '',
+};
+
 const DRAFTS = process.argv.includes('--drafts');
 const WATCH = process.argv.includes('--watch');
 
@@ -77,6 +89,9 @@ const STRINGS = {
     newer: 'Newer post',
     older: 'Older post',
     morePosts: 'More posts',
+    comments: 'Comments',
+    commentsNote: 'Comments live in a GitHub Discussion. Sign in with GitHub to join it.',
+    onGitHub: 'View on GitHub',
     feedTitle: 'Yiyi Wang · Writing',
     feedDescription: 'Notes on languages and the tools Yiyi Wang builds.',
   },
@@ -89,6 +104,9 @@ const STRINGS = {
     newer: '较新的一篇',
     older: '较早的一篇',
     morePosts: '更多文章',
+    comments: '评论',
+    commentsNote: '评论托管在 GitHub Discussions，发言需要登录 GitHub。',
+    onGitHub: '在 GitHub 上查看',
     feedTitle: 'Yiyi Wang · 文章',
     feedDescription: 'Yiyi Wang 写的关于编程语言和工具的文章。',
   },
@@ -562,6 +580,19 @@ function postPage(post, version, rendered, newer, older, tags) {
     chrome = chrome.replace(/\n\s*<div class="lang-switch"[\s\S]*?<\/div>/, '');
   }
 
+  /* Both language versions of a post share one discussion, found by a term
+     of their own. The closing slash keeps "blog/a/" from matching "blog/a-b/".
+     main.js adds the widget once the comments come near the viewport. */
+  const commentsOn = Boolean(COMMENTS.repoId && COMMENTS.categoryId);
+  const term = `${BLOG_INDEX.slice(1)}${post.slug}/`;
+  const comments = commentsOn
+    ? `
+      <section class="comments" aria-labelledby="comments-title" data-comments data-term="${esc(term)}" data-repo="${esc(COMMENTS.repo)}" data-repo-id="${esc(COMMENTS.repoId)}" data-category="${esc(COMMENTS.category)}" data-category-id="${esc(COMMENTS.categoryId)}">
+        <h2 class="comments-title" id="comments-title">${esc(strings.comments)}<a class="comments-link" href="https://github.com/${esc(COMMENTS.repo)}/discussions?discussions_q=${encodeURIComponent(term)}">${esc(strings.onGitHub)}<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></h2>
+        <p class="comments-note">${esc(strings.commentsNote)}</p>
+      </section>`
+    : '';
+
   const main = `    <article class="post container">
       <div class="post-layout${hasToc ? ' has-toc' : ''}">
 ${hasToc ? toc(rendered.headings, strings) + '\n' : ''}        <header class="post-header">
@@ -576,6 +607,7 @@ ${rendered.html}
         </div>
       </div>
 ${nav ? `\n      <nav class="post-nav" aria-label="${esc(strings.morePosts)}">\n        ${nav}\n      </nav>` : ''}
+${comments}
     </article>`;
 
   return page({
@@ -855,6 +887,9 @@ async function build(highlighter) {
   console.log(
     `Built ${posts.length} post${posts.length === 1 ? '' : 's'} (${posts.reduce((n, post) => n + post.versions.length, 0)} pages) in ${Math.round(performance.now() - started)} ms`
   );
+  if (posts.length && !COMMENTS.categoryId) {
+    console.log('comments are off: fill in COMMENTS.categoryId in build.js (see the note there)');
+  }
 }
 
 async function main() {

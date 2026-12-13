@@ -82,6 +82,26 @@ The result: `/blog/` lists every post with the tag filter. A post lives at
 and `/blog/zh/feed.xml`. The three newest posts also appear in the Writing
 section of the homepage.
 
+### Comments
+
+Each post takes comments as a GitHub Discussion of this repository, shown by
+[giscus](https://giscus.app). Both language versions of a post share one
+discussion, and readers sign in with GitHub to write. The widget loads only
+once a reader gets near the comments, so nobody talks to a third party before
+that.
+
+It is switched off until the two ids in `COMMENTS` at the top of `build.js`
+are complete. To switch it on:
+
+1. In the repository settings (General, Features), tick **Discussions**.
+2. Install the [giscus app](https://github.com/apps/giscus) for this repository.
+3. At [giscus.app](https://giscus.app) enter the repository and copy the
+   category id into `COMMENTS.categoryId`.
+
+The default `Announcements` category is used, because of its kind only the
+giscus app can start a discussion there. A category of your own works too:
+change `category` and `categoryId` together.
+
 ## Build and preview
 
 ```sh
