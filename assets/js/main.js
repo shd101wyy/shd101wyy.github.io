@@ -14,11 +14,17 @@
 
   /* ---------- language ----------
      Both languages are in the markup; `html.zh` chooses one (see style.css). */
+  // A page written in one language (a blog post) keeps its own lang and title.
+  var fixedLang = html.hasAttribute('data-fixed-lang');
+
   function applyLang(lang, persist) {
     var zh = lang === 'zh';
     html.classList.toggle('zh', zh);
-    html.lang = zh ? 'zh-CN' : 'en';
-    document.title = zh ? html.dataset.titleZh : html.dataset.titleEn;
+    if (!fixedLang) {
+      html.lang = zh ? 'zh-CN' : 'en';
+      var title = zh ? html.dataset.titleZh : html.dataset.titleEn;
+      if (title) document.title = title;
+    }
 
     document.querySelectorAll('[data-lang]').forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
@@ -38,6 +44,13 @@
   document.querySelectorAll('[data-lang]').forEach(function (button) {
     button.addEventListener('click', function () {
       applyLang(button.dataset.lang, true);
+    });
+  });
+  // On a blog post the switch is a pair of links to the other language's page.
+  // Following one also makes that language the one for the rest of the site.
+  document.querySelectorAll('[data-lang-link]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      try { localStorage.setItem(LANG_KEY, link.dataset.langLink); } catch (e) { /* private mode */ }
     });
   });
   // the inline <head> script already picked the language; bring title and ARIA in line
@@ -101,7 +114,9 @@
     });
   }
 
-  /* ---------- copy the install command ---------- */
+  /* ---------- copy the install command, an email address, a block of code ----------
+     A button carries either the text itself (data-copy) or the id of the
+     element to copy (data-copy-target). */
   function fallbackCopy(text) {
     var area = document.createElement('textarea');
     area.value = text;
@@ -114,10 +129,11 @@
     document.body.removeChild(area);
   }
 
-  document.querySelectorAll('[data-copy]').forEach(function (button) {
+  document.querySelectorAll('[data-copy], [data-copy-target]').forEach(function (button) {
     var resetTimer;
     button.addEventListener('click', function () {
-      var text = button.dataset.copy;
+      var target = button.dataset.copyTarget ? document.querySelector(button.dataset.copyTarget) : null;
+      var text = button.dataset.copy != null ? button.dataset.copy : (target ? target.textContent : '');
       var settled = false;
       var done = function () {
         if (settled) return;
@@ -141,7 +157,7 @@
 
   /* ---------- hint that a code window or command scrolls sideways ----------
      Adds a right-edge fade (CSS) while there is more content to the right. */
-  document.querySelectorAll('.window-body, .install-cmd').forEach(function (body) {
+  document.querySelectorAll('.window-body, .install-cmd, .code-block pre').forEach(function (body) {
     var update = function () {
       body.classList.toggle('can-scroll', body.scrollWidth - body.scrollLeft - body.clientWidth > 2);
     };
@@ -199,6 +215,45 @@
       };
       setTimeout(glance, 1800);
     }
+  }
+
+  /* ---------- filter the blog list by tag ----------
+     The chosen tag is kept in the address, so a filtered list can be
+     bookmarked and shared. The links on the cards do the same in place. */
+  var tagFilter = document.querySelector('.tag-filter');
+  if (tagFilter) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.post-card'));
+    var noPosts = document.querySelector('.post-empty');
+
+    var applyFilter = function (tag, updateAddress) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = !tag || (card.dataset.tags || '').split(' ').indexOf(tag) !== -1;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      tagFilter.querySelectorAll('[data-tag]').forEach(function (button) {
+        var active = button.dataset.tag === tag;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      if (noPosts) noPosts.hidden = shown > 0;
+      if (updateAddress && window.history && history.replaceState) {
+        history.replaceState(null, '', tag ? '?tag=' + encodeURIComponent(tag) : location.pathname);
+      }
+    };
+
+    tagFilter.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-tag]');
+      if (button) applyFilter(button.dataset.tag, true);
+    });
+    document.querySelectorAll('.post-card-tags .tag').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        applyFilter(new URL(link.href).searchParams.get('tag') || '', true);
+      });
+    });
+    applyFilter(new URLSearchParams(location.search).get('tag') || '', false);
   }
 
   /* ---------- live GitHub star counts ----------

@@ -1,0 +1,62 @@
+{
+  "$comment": "Colours for code blocks in blog posts. The same palette as the hand-written code window on the homepage: keywords coral, types lime, numbers and operators sky, functions pale lime, punctuation grey.",
+  "name": "yiyi-dark",
+  "displayName": "Yiyi Dark",
+  "type": "dark",
+  "bg": "#0c0e0a",
+  "fg": "#f2f4ec",
+  "settings": [
+    {
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#858d7f" }
+    },
+    {
+      "scope": ["string", "punctuation.definition.string", "constant.other.symbol"],
+      "settings": { "foreground": "#7cc04a" }
+    },
+    {
+      "scope": ["constant.numeric", "constant.character.escape", "constant.character"],
+      "settings": { "foreground": "#82c7ff" }
+    },
+    {
+      "scope": ["constant.language", "variable.language"],
+      "settings": { "foreground": "#ff8fa0" }
+    },
+    {
+      "scope": ["keyword", "storage.modifier", "storage.type", "punctuation.definition.keyword"],
+      "settings": { "foreground": "#ff8fa0" }
+    },
+    {
+      "scope": ["keyword.operator", "punctuation.separator.key-value", "punctuation.definition.assignment"],
+      "settings": { "foreground": "#82c7ff" }
+    },
+    {
+      "scope": ["entity.name.type", "entity.name.class", "entity.name.interface", "entity.name.struct", "entity.name.enum", "entity.name.namespace", "support.type", "support.class"],
+      "settings": { "foreground": "#d9e65c" }
+    },
+    {
+      "scope": ["entity.name.function", "support.function"],
+      "settings": { "foreground": "#eaf3a4" }
+    },
+    {
+      "scope": ["punctuation", "meta.brace", "meta.delimiter"],
+      "settings": { "foreground": "#c4cabd" }
+    },
+    {
+      "scope": ["entity.name.tag"],
+      "settings": { "foreground": "#ff8fa0" }
+    },
+    {
+      "scope": ["entity.other.attribute-name"],
+      "settings": { "foreground": "#eaf3a4" }
+    },
+    {
+      "scope": ["markup.heading"],
+      "settings": { "foreground": "#d9e65c" }
+    },
+    {
+      "scope": ["invalid"],
+      "settings": { "foreground": "#ff7d70" }
+    }
+  ]
+}

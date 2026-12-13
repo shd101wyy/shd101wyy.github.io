@@ -1,0 +1,61 @@
+{
+  "$comment": "A small grammar for Io, enough for the short snippets in blog posts. Shiki ships no grammar for it. Io has no keywords (everything is a message), so the control-flow methods are listed as keywords only to give them a colour.",
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "io",
+  "displayName": "Io",
+  "fileTypes": ["io"],
+  "scopeName": "source.io",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#literals" },
+    { "include": "#self" },
+    { "include": "#control" },
+    { "include": "#builtins" },
+    { "include": "#protos" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.io", "match": "//.*$" },
+        { "name": "comment.block.io", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.io",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "name": "constant.character.escape.io", "match": "\\\\." }]
+    },
+    "numbers": {
+      "name": "constant.numeric.io",
+      "match": "\\b(?:0x[0-9a-fA-F]+|\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?)\\b"
+    },
+    "literals": {
+      "name": "constant.language.io",
+      "match": "\\b(?:true|false|nil)\\b"
+    },
+    "self": {
+      "name": "variable.language.io",
+      "match": "\\b(?:self|thisContext|thisMessage|Sender|Target|Activity|Lobby|Proto)\\b"
+    },
+    "control": {
+      "name": "keyword.control.io",
+      "match": "\\b(?:if|ifTrue|ifFalse|ifTrueIfFalse|ifFalseIfTrue|ifNil|ifNilEvalNil|loop|repeat|for|foreach|while|until|do|break|continue|return|yield|try|catch|pass|raise|with)\\b"
+    },
+    "builtins": {
+      "name": "support.function.io",
+      "match": "\\b(?:write|writeln|print|println|clone|setSlot|getSlot|hasSlot|removeSlot|updateSlot|method|block|call|activate|doString|doFile|doMessage|type|isKindOf|isNil|not|and|or|size|at|atPut|append|prepend|removeAt|insertAt|slice|reverse|sort|sortInPlace|map|select|detect|reduce|join|split|contains|indexOf|first|last|asString|asNumber|asSymbol|asCharacter|asList|asMap|abs|floor|ceil|round|sqrt|max|min|range|to)\\b"
+    },
+    "protos": {
+      "name": "entity.name.type.class.io",
+      "match": "\\b(?:Object|Sequence|List|Map|Number|String|Symbol|Block|Message|Coroutine|File|Directory|Date|Duration|Socket|Exception|Range|WeakLink|CFunction|Compiler|System|VM)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.io",
+      "match": "@@?|::?=|<<|>>|\\*\\*|[+*/%<>=!&|^~?:-]"
+    }
+  }
+}

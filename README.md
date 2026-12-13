@@ -2,22 +2,30 @@
 
 Personal website of Yiyi Wang: [shd101wyy.github.io](https://shd101wyy.github.io/).
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies: the files in
-this directory are the site.
+The homepage is plain HTML, CSS and JavaScript, with no framework. The blog is
+written in Markdown and rendered by a small build script into `_site/`, which
+is what GitHub Pages serves.
 
 ## Edit
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole page, English and Chinese side by side |
+| `index.html` | The homepage, English and Chinese side by side |
 | `assets/css/style.css` | All styling (dark theme, mobile first) |
-| `assets/js/main.js` | Language toggle, mobile menu, live star counts |
+| `assets/js/main.js` | Language toggle, mobile menu, live star counts, blog tag filter |
 | `assets/img/`, `assets/fonts/` | Images and self-hosted fonts |
+| `posts/` | Blog posts in Markdown |
+| `build.js`, `build/` | The build script, the code colour theme and grammars |
+| `_site/` | Build output, not committed |
 
 **Languages.** Every piece of text exists twice, as `<span class="l-en">` /
-`<span class="l-zh">` (or the same classes on a `<div>` for blocks). Edit both
-when you change copy. Attributes such as `alt` and `aria-label` carry their
-translation in `data-en` / `data-zh`.
+`<span class="l-zh">` (or the same classes on a block). Edit both when you
+change copy. Attributes such as `alt` and `aria-label` carry their translation
+in `data-en` / `data-zh`.
+
+**Shared parts.** The header, footer and `<head>` assets are copied from
+`index.html` into the blog pages by `build.js`. They sit between
+`<!-- @shared-... -->` markers, so edit them there.
 
 **Star counts.** The numbers in the HTML are fallbacks; `main.js` refreshes
 them from the GitHub API on load.
@@ -29,15 +37,66 @@ is the two Markdown Preview Enhanced repositories combined.
 **Share image.** `assets/img/og.jpg` is rendered from `og-template.html`:
 open it at a 1200×630 viewport in a browser and screenshot it.
 
-**Deploy.** Pushing to `master` runs `.github/workflows/deploy.yml`, which
-publishes the site with GitHub Pages. If you add a top-level file, add it to
-the `Collect site files` step.
+## Write a post
 
-## Preview locally
+Add a folder to `posts/`, named after the post, with one Markdown file per
+language:
+
+```
+posts/
+  my-post/
+    en.md
+    zh.md          optional
+    photo.png      images sit beside the text
+```
+
+Start each file with a short header:
+
+```yaml
+---
+title: My Post
+date: 2026-03-25
+updated: 2026-04-09          optional
+tags: [story, languages]
+description: One sentence, for the post list and for search results.
+draft: true                   optional: left out of the site until removed
+---
+```
+
+- Each file needs a `title`. The date, tags and the other fields are read from
+  `en.md`, or from `zh.md` when there is no English version. The text can
+  start with `# Title` instead of a `title` field.
+- Tags are ids. Their English and Chinese names live in `posts/tags.json`.
+- Images are written as `![Alt](photo.png)` and kept next to the Markdown
+  file. The build publishes them beside the page and adds their size.
+- Markdown: CommonMark plus tables, footnotes (`Text^[note]`), task lists
+  (`- [x]`), definition lists, `==mark==`, `++insert++`, `x^2^`, `H~2~O`,
+  bare links and raw HTML.
+- Code blocks name their language after the fence (` ```yo `). Shiki colours
+  about 360 languages at build time, Yo among them (its grammar is the one the
+  VS Code extension uses). A language without a grammar is shown plain.
+- No em dashes. The build prints a warning when a post contains one.
+
+The result: `/blog/` lists every post with the tag filter. A post lives at
+`/blog/<folder>/` and `/blog/zh/<folder>/`. The feeds are `/blog/feed.xml`
+and `/blog/zh/feed.xml`. The three newest posts also appear in the Writing
+section of the homepage.
+
+## Build and preview
 
 ```sh
-python3 -m http.server 8000
+npm install        # once
+npm run build      # writes _site/
+npm run watch      # rebuild whenever a post, index.html or assets/ changes
+python3 -m http.server 8000 --directory _site
 # open http://localhost:8000
 ```
 
-(Opening `index.html` straight from disk also works.)
+(Opening `index.html` straight from disk also works, but the post list stays
+empty and the blog links do not resolve. Preview from `_site/` instead.)
+
+**Deploy.** Pushing to `master` runs `.github/workflows/deploy.yml`: it
+installs the dependencies, runs `npm run build` and publishes `_site/` with
+GitHub Pages. A new file at the top level is published with the site, except
+the ones the build leaves out (`package*.json`, `build.js`, `README.md`,
+`og-template.html`).

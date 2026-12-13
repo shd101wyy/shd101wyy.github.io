@@ -1,0 +1,49 @@
+{
+  "$comment": "A small grammar for Austral, enough for the short snippets in blog posts. Shiki ships no grammar for it.",
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "austral",
+  "displayName": "Austral",
+  "fileTypes": ["aurl"],
+  "scopeName": "source.austral",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#literals" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.double-dash.austral",
+      "match": "--.*$"
+    },
+    "strings": {
+      "name": "string.quoted.double.austral",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "name": "constant.character.escape.austral", "match": "\\\\." }]
+    },
+    "numbers": {
+      "name": "constant.numeric.austral",
+      "match": "\\b\\d[\\d_]*(?:\\.[\\d_]+)?\\b"
+    },
+    "literals": {
+      "name": "constant.language.austral",
+      "match": "\\b(?:True|False|Unit|Skip|Stop|Continue)\\b"
+    },
+    "keywords": {
+      "name": "keyword.control.austral",
+      "match": "\\b(?:as|and|or|not|bor|band|bnot|bxor|case|of|constant|else|end|export|fn|function|for|from|if|import|in|is|let|loop|module|nil|pragma|record|return|then|type|typeclass|union|use|var|when|while|borrow|borrowed|match|capture|unwrap|try|instance|generic|this|unsafe|cast|deref|array|make|length|freeze|bless|emit|abort|panic|assert)\\b"
+    },
+    "types": {
+      "name": "entity.name.type.austral",
+      "match": "\\b(?:Option|Either|Pair|List|Array|Map|Set|String|Int8|Int16|Int32|Int64|Nat8|Nat16|Nat32|Nat64|Float32|Float64|Bool|Unit|Pointer|Region|FixedArray|Reference|TypedReference|LinearArray|Tuple)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.austral",
+      "match": ":=|->|=>|::|\\.\\.|==|!=|<=|>=|[+*/%<>=!&|^~?:.-]"
+    }
+  }
+}
