@@ -133,9 +133,11 @@
 
       <div class="container hero-inner">
         <div class="hero-copy">
+          <!-- The Chinese line breaks after the comma, and on narrow screens
+               also after 我正在为, so its phrases are never split. -->
           <h1>
-            <span class="l-en" lang="en">A language for a loop with <em class="accent">no person in it.</em></span>
-            <span class="l-zh" lang="zh-CN">为<em class="accent">没有人的回路</em>，设计一门语言。</span>
+            <span class="l-en" lang="en">I'm designing a language for a loop with <em class="accent">no person in it.</em></span>
+            <span class="l-zh" lang="zh-CN">我正在为<br class="h1-br-narrow"><em class="accent">没有人的回路</em>，<br>设计一门语言。</span>
           </h1>
           <p class="lede">
             <span class="l-en" lang="en"><strong class="motto">Written by models. Checked by the compiler. Auditable by people.</strong> That's <strong>Yo</strong> (柚), the compiled systems language I've been designing since 2023: a model writes, the compiler and the verifier check, and a model reads what they report. People set the goals and audit the result. I also maintain <strong>Markdown Preview Enhanced</strong> for VS Code.</span>

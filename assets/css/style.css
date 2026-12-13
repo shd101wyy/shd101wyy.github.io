@@ -604,6 +604,17 @@ html.zh .accent {
   font-weight: 650;
   background: linear-gradient(transparent 82%, rgba(217, 230, 92, 0.38) 82%);
 }
+/* The Chinese headline keeps its phrases whole. It breaks after the comma at
+   every width; below 760px the first clause no longer fits on one line, so it
+   breaks after 我正在为 as well. */
+.h1-br-narrow {
+  display: none;
+}
+@media (max-width: 759px) {
+  .h1-br-narrow {
+    display: inline;
+  }
+}
 
 .lede {
   max-width: 58ch;
