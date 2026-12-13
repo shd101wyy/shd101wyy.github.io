@@ -30,9 +30,9 @@ in `data-en` / `data-zh`.
 **Star counts.** The numbers in the HTML are fallbacks; `main.js` refreshes
 them from the GitHub API on load.
 
-**Hero strip.** The three figures under the hero (Yo since 2023, installs, year
-joined) are plain text and are not refreshed automatically. The stars figure
-is the two Markdown Preview Enhanced repositories combined.
+**Other figures.** The start year on the Yo card and the install count on the
+Markdown Preview Enhanced card are plain text and are not refreshed
+automatically. Each sits on the card of the project it belongs to.
 
 **Share image.** `assets/img/og.jpg` is rendered from `og-template.html`:
 open it at a 1200×630 viewport in a browser and screenshot it.
