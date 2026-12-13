@@ -118,5 +118,10 @@ empty and the blog links do not resolve. Preview from `_site/` instead.)
 **Deploy.** Pushing to `master` runs `.github/workflows/deploy.yml`: it
 installs the dependencies, runs `npm run build` and publishes `_site/` with
 GitHub Pages. A new file at the top level is published with the site, except
-the ones the build leaves out (`package*.json`, `build.js`, `README.md`,
-`og-template.html`).
+the ones the build leaves out (`AGENTS.md`, `CLAUDE.md`, `package*.json`,
+`build.js`, `README.md`, `og-template.html`).
+
+## Agents
+
+`AGENTS.md` holds the rules for coding agents working here (`CLAUDE.md`
+points to it). It is not published with the site.

@@ -772,7 +772,8 @@ function homeList(posts) {
 
 /* ---------- the whole site ---------- */
 
-const ROOT_SKIP = new Set(['README.md', 'og-template.html', 'package.json', 'package-lock.json', 'build.js', '.gitignore']);
+/* files at the top level that are for working on the site, not part of it */
+const ROOT_SKIP = new Set(['README.md', 'AGENTS.md', 'CLAUDE.md', 'og-template.html', 'package.json', 'package-lock.json', 'build.js', '.gitignore']);
 
 async function copyStaticFiles() {
   for (const entry of await readdir(ROOT, { withFileTypes: true })) {
