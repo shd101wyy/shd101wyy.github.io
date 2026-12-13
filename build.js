@@ -763,7 +763,7 @@ function homeList(posts) {
         if (!version) return null;
         const lang = BY_CODE[version.lang];
         const read = STRINGS[version.lang].readingTime(version.rendered.minutes);
-        return `<a class="writing-link" href="${lang.postPath(post.slug)}"><time class="writing-date" datetime="${isoDay(post.date)}">${esc(formatDate(post.date, version.lang, 'short'))}</time><span class="writing-title">${esc(version.title)}</span><span class="writing-meta">${esc(read)}<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></span></a>`;
+        return `<a class="writing-link" href="${lang.postPath(post.slug)}"><time class="writing-date" datetime="${isoDay(post.date)}">${esc(formatDate(post.date, version.lang, 'short'))}</time><span class="writing-title">${esc(version.title)}</span><span class="writing-meta">${esc(read)}<svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></span>${version.description ? `<span class="writing-desc">${esc(version.description)}</span>` : ''}</a>`;
       };
       return `          <li class="writing-item">
             ${pair(row(post.byLang.en), row(post.byLang.zh))}

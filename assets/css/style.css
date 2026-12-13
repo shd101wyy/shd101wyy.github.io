@@ -2480,12 +2480,16 @@ html[lang="zh-CN"] .post-body :is(h2, h3, h4) {
 .writing-link {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "date date"
+    "title meta"
+    "desc desc";
   gap: 6px 16px;
-  align-items: center;
+  align-items: baseline;
   padding: 18px 0;
 }
 .writing-date {
-  grid-column: 1 / -1;
+  grid-area: date;
   color: var(--lime);
   font-family: var(--mono);
   font-size: 12.5px;
@@ -2494,6 +2498,7 @@ html[lang="zh-CN"] .post-body :is(h2, h3, h4) {
   line-height: 1.5;
 }
 .writing-title {
+  grid-area: title;
   font-size: clamp(1.1rem, 1rem + 0.6vw, 1.35rem);
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -2505,12 +2510,23 @@ html.zh .writing-title {
   line-height: 1.45;
 }
 .writing-meta {
+  grid-area: meta;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   color: var(--text-3);
   font-family: var(--mono);
   font-size: 12.5px;
+}
+.writing-desc {
+  grid-area: desc;
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+html.zh .writing-desc {
+  line-height: 1.8;
 }
 .writing-meta .icon {
   font-size: 14px;
@@ -2868,12 +2884,12 @@ html.js .reveal.in {
 }
 
 @media (min-width: 760px) {
-  /* date, title and reading time on one line */
+  /* date, title and reading time on one line, the description under the title */
   .writing-link {
     grid-template-columns: 132px minmax(0, 1fr) auto;
-  }
-  .writing-date {
-    grid-column: auto;
+    grid-template-areas:
+      "date title meta"
+      ". desc desc";
   }
   .post-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));

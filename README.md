@@ -80,7 +80,7 @@ draft: true                   optional: left out of the site until removed
 The result: `/blog/` lists every post with the tag filter. A post lives at
 `/blog/<folder>/` and `/blog/zh/<folder>/`. The feeds are `/blog/feed.xml`
 and `/blog/zh/feed.xml`. The three newest posts also appear in the Writing
-section of the homepage.
+section of the homepage, each with its description.
 
 ### Comments
 
