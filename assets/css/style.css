@@ -604,15 +604,29 @@ html.zh .accent {
   font-weight: 650;
   background: linear-gradient(transparent 82%, rgba(217, 230, 92, 0.38) 82%);
 }
-/* The Chinese headline keeps its phrases whole. It breaks after the comma at
-   every width; below 760px the first clause no longer fits on one line, so it
-   breaks after 我正在为 as well. */
-.h1-br-narrow {
+/* The headlines keep their phrases whole. The Chinese one breaks after the
+   comma at every width; below 760px its first clause no longer fits on one
+   line, so it breaks after 我正在为 as well. The English one starts "no person
+   in it." on a line of its own below 600px. */
+.h1-br-zh,
+.h1-br-en {
   display: none;
 }
 @media (max-width: 759px) {
-  .h1-br-narrow {
+  .h1-br-zh {
     display: inline;
+  }
+}
+@media (max-width: 599px) {
+  .h1-br-en {
+    display: inline;
+  }
+}
+/* From 600px up the column is always wider than "no person in it.", so the
+   phrase can refuse to break. Without this Firefox splits it. */
+@media (min-width: 600px) {
+  .hero h1 .l-en .accent {
+    white-space: nowrap;
   }
 }
 
