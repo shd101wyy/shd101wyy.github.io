@@ -40,15 +40,17 @@ const HOME_LIST_LENGTH = 3;
 const THEME = 'yiyi-dark';
 
 /* Comments under each post are a GitHub Discussion of this repository, shown
-   by giscus (https://giscus.app). To switch them on: allow Discussions for the
-   repository, install the giscus app on it (https://github.com/apps/giscus),
-   then copy the ids from https://giscus.app. Until both ids are filled in,
-   posts have no comments section and nothing is loaded from giscus. */
+   by giscus (https://giscus.app). They need two things on the GitHub side:
+   Discussions allowed for the repository, and the giscus app installed on it
+   (https://github.com/apps/giscus). The ids come from https://giscus.app. If
+   either id is empty, posts have no comments section and nothing is loaded
+   from giscus. Announcements is used because of its kind only the giscus app
+   can start a discussion there. */
 const COMMENTS = {
   repo: 'shd101wyy/shd101wyy.github.io',
   repoId: 'MDEwOlJlcG9zaXRvcnk5ODQ2ODk2',
   category: 'Announcements',
-  categoryId: '',
+  categoryId: 'DIC_kwDOAJZAcM4DNXtY',
 };
 
 const DRAFTS = process.argv.includes('--drafts');

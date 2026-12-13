@@ -25,7 +25,7 @@ You are working on Yiyi Wang's personal site, [shd101wyy.github.io](https://shd1
 
 ## Checking a change
 
-Look at the result at phone width (390 px, and 320 px for the smallest) and at desktop width, in English and in Chinese. `api.github.com` is called for the star counts from an anonymous quota of 60 requests an hour per address, so block it in an automated browser.
+Look at the result at phone width (390 px, and 320 px for the smallest) and at desktop width, in English and in Chinese. `api.github.com` is called for the star counts from an anonymous quota of 60 requests an hour per address, so block it in an automated browser. Block `giscus.app` there too, unless the comments are what you are testing: it is loaded once the comments come near, and it rate-limits.
 
 ## Facts to keep straight
 
@@ -34,4 +34,4 @@ Look at the result at phone width (390 px, and 320 px for the smallest) and at d
 - **Tie each number to its project by name** when projects share a layout.
 - **How to describe Yo:** the source is `plans/backlog/AGENT_ONLY_POSITION.md` in the Yo repository. The slogan is "Written by models. Checked by the compiler. Auditable by people." Yo has a verifier, but do not claim that every Yo program is proved, and do not change the slogan.
 - **`build/yo.tmLanguage.json` is a copy** of the grammar from the Yo repository. Copy it again when that grammar changes.
-- **Comments** are off until `COMMENTS.categoryId` in `build.js` is filled in. The steps are in `README.md`.
+- **Comments** are one GitHub Discussion per post, through giscus. They need Discussions allowed for the repository and the giscus app installed on it; an empty `COMMENTS.categoryId` in `build.js` takes them off the site. See `README.md`.
