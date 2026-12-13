@@ -1,4 +1,4 @@
-/* Yiyi Wang — shd101wyy.github.io
+/* Yiyi Wang · shd101wyy.github.io
    No dependencies. Everything here is progressive enhancement:
    the page reads fine with JavaScript switched off. */
 (function () {

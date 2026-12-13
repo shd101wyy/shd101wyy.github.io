@@ -1,6 +1,6 @@
 # shd101wyy.github.io
 
-Personal website of Yiyi Wang — [shd101wyy.github.io](https://shd101wyy.github.io/).
+Personal website of Yiyi Wang: [shd101wyy.github.io](https://shd101wyy.github.io/).
 
 Plain HTML, CSS and JavaScript. No build step, no dependencies: the files in
 this directory are the site.
@@ -22,7 +22,7 @@ translation in `data-en` / `data-zh`.
 **Star counts.** The numbers in the HTML are fallbacks; `main.js` refreshes
 them from the GitHub API on load.
 
-**Hero stats.** The three figures under the hero (installs, stars, year
+**Hero strip.** The three figures under the hero (Yo since 2023, installs, year
 joined) are plain text and are not refreshed automatically. The stars figure
 is the two Markdown Preview Enhanced repositories combined.
 
