@@ -90,7 +90,7 @@ q.items.push(i32(7));        // p.items changed: ArrayList is a ref(struct(...))
 
 The same kind of line, twice, with two different meanings. To know which you get, you have to go and look up the type.
 
-That was only the first problem. A `match` (Yo's multi-way branch) borrowed a reference enum but consumed a value enum, so the same pattern meant different things on the two kinds. The two could not be mixed either: a `ref` and a value of the same shape were incompatible types, so generic code had to treat each kind separately. Derived equality compared contents rather than identity, which could loop forever on a circular structure. And for a reference type, every copy and every end of a value updated a count.
+That was only the first problem. A `match` (Yo's multi-way branch) borrowed a reference enum but consumed a value enum, so the same pattern meant different things on the two kinds. The two could not be mixed either: a `ref` and a value of the same shape were incompatible types, so generic code had to treat each kind separately. Derived equality compared contents rather than identity, which could loop forever on a circular structure. And for a reference type, every copy of a value, and the end of every value's life, updated a count.
 
 Then there was the garbage collector. Reference counting has a known hole: two values that point at each other keep each other's count above zero forever. Yo plugged it with a small collector that walked memory from time to time and found such circles. That collector only worked inside one thread. A value it managed could not be handed to another thread, and in a language meant to use many cores, that is a heavy price to pay by default.
 
@@ -161,7 +161,7 @@ error[E0911]: Cannot write `x` here: `y` borrows `x` with `&` and is still live,
 
 Without the check, `y` could end up pointing at something that has been changed underneath it, or freed. The classic bugs of C.
 
-The very first version of Yo had a borrow checker, inspired by [Austral](https://austral-lang.org/), which also has a very good use of the linear type system. My implementation back then was awful, and after I chose `ref(struct(...))` and `ref(enum(...))` for simplicity I gave it up. When I removed them, I had to find a way to manage references again.
+The very first version of Yo had a borrow checker, inspired by [Austral](https://austral-lang.org/), which also makes very good use of the linear type system. My implementation back then was awful, and after I chose `ref(struct(...))` and `ref(enum(...))` for simplicity I gave it up. When I removed them, I had to find a way to manage references again.
 
 Along the way I tried [second-class references](https://borretti.me/article/second-class-references), or mutable value semantics, as [Hylo](https://hylo-lang.org/) uses it. The idea is that a reference is never a value of its own. It exists only as a function's parameter or a local variable. Every check then stays inside one function, which is easy to implement and easy to understand.
 
@@ -224,7 +224,7 @@ That was the plan from the beginning: a language small enough that its own `if` 
 
 In December I removed macros, in three steps from v0.2.85 to v0.2.87. A macro is hard to control. It gives too much power and freedom to the writer, and the result is code that is hard to read, hard to debug and hard to maintain, for models as much as for people. A second way to produce code is a second thing to get wrong, and a second thing a reader has to expand in their head. With a macro, the code that runs is not always the code in the file.
 
-A few concrete problems pushed me the rest of the way. Generated code could name something the file had never imported: `derive(E, Error(...))` failed with `Variable "Display" not found`, and the error pointed into the standard library. A file marked as containing no unsafe operations could still take a memory address and read through it, because generated text did it on the file's behalf. There was a special rule for a `return` that a macro wrote inside a function with a contract. And it was slow: sixty enums, each with three variants, with derived `Clone` and `Eq` added 9.6 seconds to `yo check` on our test build, where the same sixty written by hand added 0.85.
+A few concrete problems pushed me the rest of the way. Generated code could name something the file had never imported: `derive(E, Error(...))` failed with `Variable "Display" not found`, and the error pointed into the standard library. A file marked as containing no unsafe operations could still take a memory address and read through it, because generated text did it on the file's behalf. There was a special rule for a `return` that a macro wrote inside a function with a contract. And it was slow: sixty enums, each with three variants, with derived `Clone` and `Eq` added 9.6 seconds to `yo check` on our test build, where the same sixty written by hand added 0.85 seconds.
 
 None of this was buying much. By then neither the standard library nor the compiler defined a single macro. The mechanism survived for six definitions in five test files, each of which existed to test the mechanism. And formal verification, the next topic, wants every function body to have one definition that the verifier can read.
 
@@ -432,7 +432,7 @@ count_up :: (fn(limit : i32) -> Impl(Iterator(Item := i32)))(
 );
 ```
 
-`gen` arrived in v0.2.87. Coroutines, a generator that also takes a value back at each resume, are next. One more piece of the plan is waiting on a test with the models: a short way to write a one-off handler, which lands in v0.2.89 if they write it more easily than the `Sum` type above.
+`gen` arrived in v0.2.87. Coroutines, which are generators that also take a value back at each resume, are next. One more piece of the plan is waiting on a test with the models: a short way to write a one-off handler, which lands in v0.2.89 if they write it more easily than the `Sum` type above.
 
 What is not coming back is the old kind of handler: one found by searching up the stack, which can take over the function that called it.
 
