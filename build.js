@@ -510,7 +510,10 @@ function tagLink(tag, label) {
 
 function toc(headings, strings) {
   const items = headings.map((heading) => `<li class="toc-l${heading.level}"><a href="#${esc(heading.id)}">${esc(heading.text)}</a></li>`);
-  return `<nav class="toc" aria-labelledby="toc-title">\n      <p class="toc-title" id="toc-title">${esc(strings.contents)}</p>\n      <ol>\n        ${items.join('\n        ')}\n      </ol>\n    </nav>`;
+  /* The title is there twice: as text for a reader without script, and as the
+     button (main.js) that collapses the list for everyone else. CSS shows one. */
+  const title = esc(strings.contents);
+  return `<nav class="toc" aria-labelledby="toc-title">\n      <p class="toc-title" id="toc-title">${title}</p>\n      <button type="button" class="toc-title toc-toggle" aria-expanded="true" aria-controls="toc-list">${title}<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>\n      <ol id="toc-list">\n        ${items.join('\n        ')}\n      </ol>\n    </nav>`;
 }
 
 function postPage(post, version, rendered, newer, older, tags) {

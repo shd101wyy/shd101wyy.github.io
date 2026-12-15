@@ -7,6 +7,7 @@
   var html = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var LANG_KEY = 'lang';
+  var TOC_KEY = 'toc';
 
   function currentLang() {
     return html.classList.contains('zh') ? 'zh' : 'en';
@@ -80,6 +81,20 @@
   var desktop = window.matchMedia('(min-width: 760px)');
   if (desktop.addEventListener) desktop.addEventListener('change', closeNav);
   else if (desktop.addListener) desktop.addListener(closeNav); // Safari < 14
+
+  /* ---------- collapse the table of contents ----------
+     The title is a button once script runs; without it the list stays open.
+     The choice is kept from one post to the next, and the inline <head>
+     script has already applied it. */
+  var tocToggle = document.querySelector('.toc-toggle');
+  if (tocToggle) {
+    tocToggle.setAttribute('aria-expanded', String(!html.classList.contains('toc-collapsed')));
+    tocToggle.addEventListener('click', function () {
+      var collapsed = html.classList.toggle('toc-collapsed');
+      tocToggle.setAttribute('aria-expanded', String(!collapsed));
+      try { localStorage.setItem(TOC_KEY, collapsed ? 'collapsed' : 'open'); } catch (e) { /* private mode */ }
+    });
+  }
 
   /* ---------- header background once the page scrolls ---------- */
   function onScroll() {
