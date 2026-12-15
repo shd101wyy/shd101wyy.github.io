@@ -2,7 +2,7 @@
 title: My Story with Programming Languages
 date: 2026-03-25
 updated: 2026-04-09
-tags: [story, programming-languages]
+tags: [story, programming-languages, yo]
 description: From a first Java class in 2010 to building Yo, the languages that shaped how I think and the ones I borrowed from.
 ---
 The first programming language I ever learned was [Java](<https://en.wikipedia.org/wiki/Java_(programming_language)>). I was 16 years old, it was 2010, and I took the introductory CS course in high school. To be honest, that course almost pushed me away from programming forever. I couldn't even understand how a `for` loop worked. The simple "hello world" program was already a nightmare:
