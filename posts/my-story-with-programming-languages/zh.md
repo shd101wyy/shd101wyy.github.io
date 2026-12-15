@@ -48,7 +48,7 @@ print "Hello, World!"
 
 随着越来越深入 `Lisp` 的世界，我开始探索 [Clojure](https://clojure.org/) 和 [Common Lisp](https://common-lisp.net/)。我也开始用 [Emacs](https://www.gnu.org/software/emacs/) 作为编辑器，因为它用 `Emacs Lisp` 作为扩展语言。整个大学期间，我只用 `Emacs`，从没碰过 `Vim`。为什么？因为 Emacs 用的是 Lisp！（这是完全理性的决定，不接受反驳。）而且我很幸运，大学的"编程语言与编译器"课程用 `Scheme` 做作业。我拿了 A+，这对于一个痴迷了两年括号的人来说，毫不意外。
 
-有一天，我试着在浏览器里运行一个 Java Applet，发现困难重重。我知道 [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 的存在但从没试过。我试了一下，发现只要打开浏览器控制台输入 `alert("Hello, World!")` 就能弹出一个窗口。不需要类，不需要 `public static void main`，不需要 `System.out.println`。爽就完了。我开始深入学习 `JavaScript`，部分原因是听人说它是"Scheme 的另一种方言"（虽然这个说法有点慷慨，但我接受）。基于原型的对象系统很有趣但也让人困惑，直到我发现了 [io](https://iolanguage.org/)。
+有一天，我试着在浏览器里运行一个 Java Applet，发现困难重重。我知道 [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 的存在但从没试过。我试了一下，发现只要打开浏览器控制台输入 `alert("Hello, World!")` 就能弹出一个窗口。不需要类，不需要 `public static void main`，不需要 `System.out.println`。爽就完了。我开始深入学习 `JavaScript`，部分原因是听人说它是"Scheme 的另一种方言"（虽然这话有点抬举它，但我接受）。基于原型的对象系统很有趣但也让人困惑，直到我发现了 [io](https://iolanguage.org/)。
 
 ![Java Applet](https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211004162124/HelloWorldApplet.jpg)
 
@@ -79,7 +79,7 @@ for(i, 1, 10, write(i, " "))
 
 2019 年，我和一个大学同学在深圳创业。我们在做帮助销售人员找到潜在客户、帮助投资人发现投资机会的 AI 产品。我们选择了 [Flutter](https://flutter.dev/) 做跨平台移动和 Web 开发。Flutter 使用 `Dart`，它的感觉像 `TypeScript`，但类型写在变量名前面（`int x` 而不是 `x : int`）。这门语言没有像 Lisp、JavaScript 和 Rust 那样让我感到惊喜。有时候工具就只是工具。
 
-2020 年，我回到之前的公司，发现他们已经把 [PHP](https://www.php.net/) 替换成了后端用 [Haskell](https://www.haskell.org/)，前端用 [PureScript](https://www.purescript.org/)，DevOps 用 [Nix](https://nixos.org/)。我听说 Haskell 很多年了但一直没试过。`Monad` 的概念一直用 `>>=` 把我推开。然而一旦被迫在工作中使用，Monad 突然就说得通了。我也对 [Functor、Applicative 和 Monad](https://www.adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html) 有了更深的理解。`PureScript` 和 `Haskell` 非常相似，但编译到 `JavaScript`。那段时间我的函数式编程能力突飞猛进。在 DevOps 方面，`Nix` 更多的是一种声明式配置语言。从那以后，我在所有项目中都用它，甚至用 [home-manager](https://github.com/nix-community/home-manager) 管理我的操作系统和 home 配置。
+2020 年，我回到之前的公司，发现他们的后端已经从 [PHP](https://www.php.net/) 换成了 [Haskell](https://www.haskell.org/)，前端用 [PureScript](https://www.purescript.org/)，DevOps 用 [Nix](https://nixos.org/)。我听说 Haskell 很多年了但一直没试过。`Monad` 的概念一直用 `>>=` 把我推开。然而一旦被迫在工作中使用，Monad 突然就说得通了。我也对 [Functor、Applicative 和 Monad](https://www.adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html) 有了更深的理解。`PureScript` 和 `Haskell` 非常相似，但编译到 `JavaScript`。那段时间我的函数式编程能力突飞猛进。在 DevOps 方面，`Nix` 更多的是一种声明式配置语言。从那以后，我在所有项目中都用它，甚至用 [home-manager](https://github.com/nix-community/home-manager) 管理我的操作系统和 home 配置。
 
 ![Functor, Applicative, Monad](https://www.adit.io/imgs/functors/recap.png)
 
@@ -128,7 +128,7 @@ if a == 1,
 
 我决定让 `Yo` 简洁，用起来和念它的名字一样容易。我去掉了线性类型、借用检查器和二等引用。我也意识到代数效应处理器可以换一种方式来实现：通过依赖注入和隐式参数，就像 [Scala](https://www.scala-lang.org/) 那样。
 
-这引出了一个重大问题：没有这些复杂机制，如何安全地管理内存？如果不是手动管理（像 `C` 和 `Zig`），就需要追踪式 GC（`Lua`、`Go`、`JavaScript`）或引用计数（`Swift`）。两者都有缺点。GC 可能会暂停整个世界；引用计数原生无法处理循环引用，且原子引用计数有额外开销。非原子引用计数更便宜，但多线程就成了问题。到处都是取舍。
+这引出了一个重大问题：没有这些复杂机制，如何安全地管理内存？如果不是手动管理（像 `C` 和 `Zig`），就需要追踪式 GC（`Lua`、`Go`、`JavaScript`）或引用计数（`Swift`）。两者都有缺点。GC 可能会让整个程序暂停；引用计数原生无法处理循环引用，且原子引用计数有额外开销。非原子引用计数更便宜，但多线程就成了问题。到处都是取舍。
 
 我研究了其他语言的做法。[Nim](https://nim-lang.org/) 使用非原子引用计数配合循环检测器。[Swift](https://swift.org/) 使用原子引用计数配合弱引用来打破循环（类似 `C++` 和 `Rust`）。还有 [Vale](https://vale.dev/) 的[代际引用](https://verdagon.dev/blog/generational-references)，以及 [Inko](https://inko-lang.org/) 的["单一所有权"](https://docs.inko-lang.org/manual/latest/getting-started/memory-management/)。
 
@@ -136,7 +136,7 @@ if a == 1,
 
 最终，我选择了非原子引用计数加上基于 [QuickJS](https://medium.com/@landerlyoung/anatomy-of-quickjs-garbage-collection-algorithm-fc02f6813ba1) 方案的循环收集器，和 `Nim` 相同的策略。我还引入了 [Lobster](https://strlen.com/lobster/) 的编译期引用计数优化，以在编译期消除尽可能多的引用计数操作。Lobster 的作者还在非原子引用计数的多线程处理方面[给了我启发](https://github.com/aardappel/lobster/issues/374)。这种方式类似于 JavaScript 的 [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) 模型，而且是合理的。
 
-2025 年，氛围编程（vibe coding）成为了一种潮流。在 LLM 的辅助下，`Yo` 的开发速度大大加快。那些之前困扰我的难题（比如实现 async/await 的状态机，或者在 `C` 中实现与 Yo 内存模型兼容的用于效应处理器的一次性限定续延）突然都有了解决方案。
+2025 年，氛围编程（vibe coding）成为了一种潮流。在 LLM 的辅助下，`Yo` 的开发速度大大加快。那些之前困扰我的难题（比如实现 async/await 的状态机，或者在 `C` 中、在 Yo 的内存模型下，为效应处理器实现一次性限定续延）突然都有了解决方案。
 
 在这个过程中，我还尝试过用有栈协程（stackful coroutine）来实现 `Yo` 的异步运行时。我实现了它们并让它们跑起来了，但最终决定切换回无栈协程（stackless coroutine）。有栈协程引入了额外的开销：每个协程都需要自己的栈，而确定合适的栈大小是个棘手的问题。太小了容易栈溢出，太大了又浪费内存。无栈协程将异步函数编译为状态机，更符合 `Yo` 的设计理念：零开销、内存使用确定性强，而且与 C 代码生成流水线无缝集成。
 
