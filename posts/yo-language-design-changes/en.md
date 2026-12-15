@@ -458,7 +458,7 @@ integer addition overflow (at ovf.yo:3:10)
 
 ### The tools are built for agents
 
-No model has Yo in its training data, so `yo context` prints the whole language as one guide, matched to the installed compiler. Every error has a code, `yo explain E0911` prints a longer explanation, and `yo fix` applies a repair when exactly one edit fixes the problem. It matters more than I expected. In that December test, the models that had read the guide passed 95% to 100% of the exercises on the first attempt. The ones that had not passed 0% to 39%.
+No model has Yo in its training data, so `yo context` prints the whole language as one guide, matched to the installed compiler. Almost every error has a code, `yo explain E0911` prints a longer explanation, and `yo fix` applies a repair when exactly one edit fixes the problem. It matters more than I expected. In that December test, the models that had read the guide passed 95% to 100% of the exercises on the first attempt. The ones that had not passed 0% to 39%.
 
 ### One way to write each thing
 
