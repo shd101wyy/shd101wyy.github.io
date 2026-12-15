@@ -42,7 +42,7 @@ I liked the shorter form. It made the code look tidy. It also caused ambiguity, 
 
 Another is harder to show in two lines: inside one of Yo's multi-line branches, a `return x` without parentheses took the next line as its second argument. The plan I wrote before the change put the real problem in one sentence: "Sometimes parens are required, sometimes they aren't, and which case you're in depends on context". A rule with exceptions is a rule the reader has to keep looking up.
 
-So in May I made parentheses compulsory for every call, keywords included: `some_func(1, 2, 3)`, `return(x)`, `if(c, a, b)`. There are now only two ways to write a call: `func(...)` and the infix form `a + b`. That is it.
+So in May I made parentheses compulsory for every call, keywords included: `some_func(1, 2, 3)`, `return(x)`, `if(c, a, b)`. There are now only two ways to write a call: `func(...)`, and an operator next to its value, as in `a + b` or `-a`. That is it.
 
 Models still try the old way. In September we found 194 examples in the standard library's documentation that called `import` without parentheses, such as `{ Rng } :: import "std/rand";`, months after the rule. They are caught at once:
 
