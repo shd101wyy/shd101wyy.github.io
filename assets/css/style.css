@@ -2171,6 +2171,11 @@ html.toc-collapsed .toc-toggle .icon {
 .toc a:hover {
   color: var(--lime-2);
 }
+/* the entry for the section being read (main.js) */
+.toc a[aria-current] {
+  color: var(--lime);
+  font-weight: 500;
+}
 
 /* the article itself */
 .post-body {
@@ -2952,6 +2957,10 @@ html.js .reveal.in {
   .post-layout.has-toc .toc {
     position: sticky;
     top: 88px;
+    /* a contents taller than the window scrolls inside its box */
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    scrollbar-width: thin;
     align-self: start;
     grid-area: toc;
   }

@@ -96,6 +96,53 @@
     });
   }
 
+  /* ---------- mark the section being read in the table of contents ----------
+     The entry for the last heading to pass just under the header is the
+     current one. The browser leaves a heading right there after a click on
+     its entry, so that entry is marked at once. */
+  var contents = document.querySelector('.toc');
+  var tocItems = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'))
+    .map(function (link) { return { link: link, heading: document.getElementById(link.getAttribute('href').slice(1)) }; })
+    .filter(function (item) { return item.heading; });
+  var sectionLine = 92;
+
+  function measureSectionLine() {
+    // the root's scroll padding is where the browser leaves a heading after a click
+    var padding = parseFloat(getComputedStyle(html).scrollPaddingTop);
+    sectionLine = (isNaN(padding) ? 84 : padding) + 8;
+  }
+
+  function markSection() {
+    var current = null;
+    tocItems.forEach(function (item) {
+      if (item.heading.getBoundingClientRect().top <= sectionLine) current = item.link;
+    });
+    tocItems.forEach(function (item) {
+      if (item.link === current) item.link.setAttribute('aria-current', 'location');
+      else item.link.removeAttribute('aria-current');
+    });
+    // a long contents scrolls inside its box once it is taller than the window,
+    // leaving the box's own padding above and below the marked entry
+    if (current && contents) {
+      var box = contents.getBoundingClientRect();
+      var rect = current.getBoundingClientRect();
+      if (rect.top < box.top + 16) contents.scrollTop -= box.top + 16 - rect.top;
+      else if (rect.bottom > box.bottom - 16) contents.scrollTop += rect.bottom - box.bottom + 16;
+    }
+  }
+
+  if (tocItems.length) {
+    var sectionFrame = 0;
+    var markSoon = function () {
+      if (!sectionFrame) sectionFrame = requestAnimationFrame(function () { sectionFrame = 0; markSection(); });
+    };
+    measureSectionLine();
+    window.addEventListener('scroll', markSoon, { passive: true });
+    window.addEventListener('resize', function () { measureSectionLine(); markSoon(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(markSoon); // a late font moves the headings
+    markSection();
+  }
+
   /* ---------- header background once the page scrolls ---------- */
   function onScroll() {
     html.classList.toggle('scrolled', window.scrollY > 8);
