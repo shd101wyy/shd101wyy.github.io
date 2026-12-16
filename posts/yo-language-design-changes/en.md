@@ -1,6 +1,7 @@
 ---
 title: How Yo Changed When I Stopped Writing Code Myself
 date: 2026-12-15
+updated: 2026-12-16
 tags: [programming-languages, yo]
 description: Yo went from v0.1.0 to v0.2.88 in nine months. The syntax, memory model, macros, handlers and verifier all changed once a model started writing the code.
 ---
