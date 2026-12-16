@@ -109,9 +109,11 @@ close :: (fn(a : Account) -> String)(
   match(a, { name, balance : _ } => name)
 );
 
-mut(acct) := Account(name : `ada`, balance : i64(10));
-name := close(acct);         // close 接管了 acct 的所有权
-b := balance_of(&acct);      // 太晚了
+main :: (fn() -> unit)({
+  mut(acct) := Account(name : `ada`, balance : i64(10));
+  name := close(acct);         // close 接管了 acct 的所有权
+  b := balance_of(&acct);      // 太晚了
+});
 ```
 
 ```text
@@ -123,13 +125,17 @@ error[E0901]: use of moved value: `acct`
 这次改动删掉了回收器，这有一个代价，我想说清楚。现在 `Rc` 句柄成环会泄漏。它们互相维持对方的生命，谁都不会被释放，你忘了的时候编译器也没法警告你。出路是把反向的链接标成 `Weak`：
 
 ```yo
-a := Rc.new(i32(7));
-b := Rc.clone(&a);       // 同一个单元的第二个所有者
-w := Rc.downgrade(&a);   // 一个弱句柄：它不会让这个单元继续活着
+{ assert } :: import("std/assert");
 
-drop(b);
-drop(a);                 // 最后一个所有者走了，单元被释放
-assert(w.upgrade().is_none(), "nothing left to upgrade to");
+main :: (fn() -> unit)({
+  a := Rc.new(i32(7));
+  b := Rc.clone(&a);       // 同一个单元的第二个所有者
+  w := Rc.downgrade(&a);   // 一个弱句柄：它不会让这个单元继续活着
+
+  drop(b);
+  drop(a);                 // 最后一个所有者走了，单元被释放
+  assert(w.upgrade().is_none(), "nothing left to upgrade to");
+});
 ```
 
 这是退步吗？它用便利换来了性能和清晰，Rust 做了同样的取舍。作为回报，一个值在最后一个所有者离开的那一刻就被释放，而不是等回收器哪天想起来。我觉得值得。
@@ -179,15 +185,40 @@ pick :: (fn(p : &Pair, q : &Pair) -> &(i32, p))(
   cond((p.a >= q.a) => &p.a, true => &p.b)
 );
 
-mut(p) := Pair(a : i32(1), b : i32(5));
-mut(q) := Pair(a : i32(9), b : i32(9));
-r := pick(&p, &q);
-q.a = i32(0);     // 没问题
-p.a = i32(0);     // error[E0911]
-z := r.*;         // 写入之后 r 仍然在用
+main :: (fn() -> unit)({
+  mut(p) := Pair(a : i32(1), b : i32(5));
+  mut(q) := Pair(a : i32(9), b : i32(9));
+  r := pick(&p, &q);
+  q.a = i32(0);     // 没问题
+  p.a = i32(0);     // error[E0911]
+  z := r.*;         // 写入之后 r 仍然在用
+});
 ```
 
 看返回类型。`&(i32, p)` 说的是"一个指向 `i32` 的引用，它指向 `p` 的内部"。因为 `q` 不在这个来源里，检查器立刻就知道 `r` 存在期间 `q` 可以改，而 `p` 不可以。没有什么需要求解。答案已经写下来了，检查它只是查一下。
+
+结果也可能来自两个参数中的任何一个。这时来源把两个都写上，写成一对：
+
+```yo
+Pair :: struct(a : i32, b : i32);
+
+// 结果指向 `p` 或 `q` 的内部，永远不会指向 `other`。
+either :: (fn(p : &Pair, q : &Pair, other : &Pair) -> &(i32, (p, q)))(
+  cond((p.a >= q.a) => &p.a, true => &q.b)
+);
+
+main :: (fn() -> unit)({
+  mut(p) := Pair(a : i32(1), b : i32(5));
+  mut(q) := Pair(a : i32(9), b : i32(9));
+  mut(o) := Pair(a : i32(1), b : i32(5));
+  r := either(&p, &q, &o);
+  o.a = i32(0);     // 没问题
+  q.a = i32(0);     // error[E0911]
+  z := r.*;         // 写入之后 r 仍然在用
+});
+```
+
+来源也可以省略。省略时，来源就是函数的全部引用参数，这样是安全的，只是常常范围太大：在 `either` 里，`r` 存在期间 `other` 也不能改，尽管函数从不返回指向它的引用。写成一对，说的就是函数实际做的事，调用者要遵守的也只有这些。
 
 我选它而不是 Rust 的区域（region），有三个原因。第一个是这篇文章大部分内容背后的那条原则，我十月写下的：Yo 是 LLM 写的，所以契约要显式。显式系统的失败，是你能在一个地方看见的不匹配；隐式系统的失败，是远处的意外。第二个是跨函数没有什么需要推导的。函数的签名说明了它对引用做的全部事情，所以改它的函数体不会悄悄改变调用者被允许做什么。第三个由前两个而来：错误出现在违反已声明规则的那一行。
 

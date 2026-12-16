@@ -111,9 +111,11 @@ close :: (fn(a : Account) -> String)(
   match(a, { name, balance : _ } => name)
 );
 
-mut(acct) := Account(name : `ada`, balance : i64(10));
-name := close(acct);         // close takes ownership of acct
-b := balance_of(&acct);      // too late
+main :: (fn() -> unit)({
+  mut(acct) := Account(name : `ada`, balance : i64(10));
+  name := close(acct);         // close takes ownership of acct
+  b := balance_of(&acct);      // too late
+});
 ```
 
 ```text
@@ -125,13 +127,17 @@ The counting is something you ask for by name now, and only `Rc` and `Arc` pay f
 This change removed the collector, and that has a cost I want to be clear about. A cycle of `Rc` handles now leaks. Each keeps the other alive, so neither is ever freed, and the compiler cannot warn you when you forget. The way out is to mark the back link `Weak`:
 
 ```yo
-a := Rc.new(i32(7));
-b := Rc.clone(&a);       // a second owner of the same cell
-w := Rc.downgrade(&a);   // a weak handle: it does not keep the cell alive
+{ assert } :: import("std/assert");
 
-drop(b);
-drop(a);                 // the last owner is gone, so the cell is freed
-assert(w.upgrade().is_none(), "nothing left to upgrade to");
+main :: (fn() -> unit)({
+  a := Rc.new(i32(7));
+  b := Rc.clone(&a);       // a second owner of the same cell
+  w := Rc.downgrade(&a);   // a weak handle: it does not keep the cell alive
+
+  drop(b);
+  drop(a);                 // the last owner is gone, so the cell is freed
+  assert(w.upgrade().is_none(), "nothing left to upgrade to");
+});
 ```
 
 Is that a step backwards? It trades convenience for performance and clarity, and Rust made the same trade. In return, a value is freed the moment its last owner goes away, not at some later time when a collector gets around to it. I think it is worth it.
@@ -181,15 +187,40 @@ pick :: (fn(p : &Pair, q : &Pair) -> &(i32, p))(
   cond((p.a >= q.a) => &p.a, true => &p.b)
 );
 
-mut(p) := Pair(a : i32(1), b : i32(5));
-mut(q) := Pair(a : i32(9), b : i32(9));
-r := pick(&p, &q);
-q.a = i32(0);     // fine
-p.a = i32(0);     // error[E0911]
-z := r.*;         // r is still in use after the write
+main :: (fn() -> unit)({
+  mut(p) := Pair(a : i32(1), b : i32(5));
+  mut(q) := Pair(a : i32(9), b : i32(9));
+  r := pick(&p, &q);
+  q.a = i32(0);     // fine
+  p.a = i32(0);     // error[E0911]
+  z := r.*;         // r is still in use after the write
+});
 ```
 
 Read the return type. `&(i32, p)` says "a reference to an `i32` that points into `p`". Since `q` is not in the origin, the checker knows at once that `q` may change while `r` exists and that `p` may not. There is no puzzle to solve. The answer is written down, and checking it is a matter of looking it up.
+
+The result can also come from either of two parameters. Then the origin names both, written as a pair:
+
+```yo
+Pair :: struct(a : i32, b : i32);
+
+// The result points into `p` or `q`, and never into `other`.
+either :: (fn(p : &Pair, q : &Pair, other : &Pair) -> &(i32, (p, q)))(
+  cond((p.a >= q.a) => &p.a, true => &q.b)
+);
+
+main :: (fn() -> unit)({
+  mut(p) := Pair(a : i32(1), b : i32(5));
+  mut(q) := Pair(a : i32(9), b : i32(9));
+  mut(o) := Pair(a : i32(1), b : i32(5));
+  r := either(&p, &q, &o);
+  o.a = i32(0);     // fine
+  q.a = i32(0);     // error[E0911]
+  z := r.*;         // r is still in use after the write
+});
+```
+
+The origin can also be left out. It then means every reference parameter of the function, which is safe and often too wide: in `either`, `other` could not change while `r` exists, although nothing is ever returned from it. The pair says exactly what the function does, and the caller is held to exactly that.
 
 I chose this over Rust's regions for three reasons. The first is the principle behind most of this post, which I wrote down in October: Yo is written by LLMs, so contracts are explicit. The failure of an explicit system is a mismatch you can see in one place. The failure of an implicit one is a surprise far away. The second is that there is nothing to work out across functions. A function's signature says all it does with references, so editing its body cannot quietly change what callers are allowed to do. The third follows from the other two: an error appears on the line that breaks a declared rule.
 
