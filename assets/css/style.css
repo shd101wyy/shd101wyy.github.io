@@ -265,6 +265,12 @@ html.zh h2 {
   background: rgba(255, 255, 255, 0.07);
   color: var(--lime-2);
 }
+/* The browser gives every `code` element its own monospace font, and that
+   beats the one a `pre` passes down. Inside a block the code takes the block's
+   font. */
+pre code {
+  font-family: inherit;
+}
 
 /* ---------- buttons ---------- */
 
@@ -2363,6 +2369,13 @@ html[lang="zh-CN"] .post-body :is(h2, h3, h4) {
   tab-size: 2;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+/* JetBrains Mono joins ->, =>, >= and // into single glyphs by default. A post
+   explains a syntax, so its code shows the characters as they are written. */
+.code-block pre code,
+.post-body :not(pre) > code {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0;
 }
 /* the homepage's code window lays its .line spans out as rows; here they are
    plain inline spans and the newlines between them do the breaking */
